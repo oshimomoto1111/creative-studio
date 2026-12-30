@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LOVERBOY Neighborhood Coffee — Nob Hill, Albuquerque, NM</title>
-  <meta name="description" content="LOVERBOY is a 70s/80s pop screenprint & tattoo romance walk-up coffee window in Nob Hill, Albuquerque, NM. Specialty espresso, strawberry cream iced lattes, and hatch green chile burritos.">
-  <meta name="theme-color" content="#0f0a0a">
+  <title>LOVERBOY Neighborhood Coffee Shop — Nob Hill, Albuquerque</title>
+  <meta name="description" content="LOVERBOY Neighborhood Coffee Shop in Nob Hill, Albuquerque. Walk-up espresso window on Route 66 serving killer coffee, Hatch green chile burritos, and original die-cut stickers &amp; merch.">
+  <meta name="theme-color" content="#0c0708">
 
   <!-- Open Graph Meta -->
-  <meta property="og:title" content="LOVERBOY Neighborhood Coffee — Nob Hill, Albuquerque">
-  <meta property="og:description" content="Grab, Sip &amp; Fall in Love. Albuquerque's walk-up window in Nob Hill serving killer espresso, cold favorites, and local bites.">
-  <meta property="og:image" content="assets/brand/graphic-lips.jpg">
+  <meta property="og:title" content="LOVERBOY Neighborhood Coffee Shop — Nob Hill, Albuquerque">
+  <meta property="og:description" content="Grab, Sip &amp; Fall in Love. Nob Hill's walk-up coffee window &amp; original sticker and merch drop.">
+  <meta property="og:image" content="assets/brand/art-lips.png">
   <meta property="og:type" content="website">
 
-  <link rel="icon" type="image/svg+xml" href="assets/brand/stamp-wax-seal.svg">
+  <link rel="icon" type="image/png" href="assets/brand/art-heart.png">
 
-  <!-- Google Fonts: Rubik Bubbles (70s vinyl puff display), Fredoka (vintage rounded diner), Shrikhand (concert poster), Space Mono (ticket stamps) -->
+  <!-- Google Fonts: Shrikhand (70s Display), Fredoka (Vintage Rounded), DM Sans (Body), Space Mono (Stamps) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fredoka:wght@400;500;600;700&family=Rubik+Bubbles&family=Shrikhand&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Fredoka:wght@400;500;600;700&family=Shrikhand&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -27,18 +27,18 @@
       theme: {
         extend: {
           colors: {
-            bgDark: '#0f0a0a',
-            bgCard: '#180e10',
-            cherryRed: '#D81E34',
-            burgundy: '#4A0E17',
-            hotPink: '#FF4081',
-            cream: '#F8F2E2',
-            creamMuted: '#e8dfcb',
+            bgDark: '#0c0708',
+            bgCard: '#160c0f',
+            burgundy: '#3d0b14',
+            cherryRed: '#E21833',
+            hotPink: '#FF2E88',
+            cream: '#F6EEDB',
+            creamMuted: '#d9ceb7',
             gold: '#F4B942',
+            leaf: '#2E8B57',
             inkBlack: '#000000'
           },
           fontFamily: {
-            bubble: ['"Rubik Bubbles"', 'cursive'],
             display: ['Shrikhand', 'cursive', 'sans-serif'],
             rounded: ['Fredoka', '"DM Sans"', 'sans-serif'],
             body: ['"DM Sans"', 'system-ui', 'sans-serif'],
@@ -49,429 +49,721 @@
     }
   </script>
 
-  <!-- Core Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-[#0f0a0a] text-[#F8F2E2] font-body selection:bg-hotPink selection:text-white antialiased overflow-x-hidden">
+<body class="bg-bgDark text-cream font-body selection:bg-hotPink selection:text-white antialiased">
 
-  <!-- Vintage Fanzine Film Grain & Ben-Day Halftone Dot Overlays -->
+  <!-- Analog Film Grain & Ambient Cursor Glow -->
   <div class="vintage-grain" aria-hidden="true"></div>
-  <div class="halftone-pattern" aria-hidden="true"></div>
-
-  <!-- Ambient Neon Cursor Flare -->
   <div id="neonFlare" class="neon-flare" aria-hidden="true"></div>
 
-  <!-- ==================== TOP TICKER / LIVE STATUS TICKET STUB ==================== -->
-  <aside class="sticky top-0 z-50 bg-[#14080a]/95 backdrop-blur-md border-b-2 border-black py-2 px-4 text-xs font-mono tracking-wider text-[#F8F2E2] shadow-md">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+  <!-- ==================== TOP LIVE STATUS TICKER ==================== -->
+  <aside class="sticky top-0 z-50 bg-[#12080a]/95 backdrop-blur-md border-b-2 border-black py-2 px-4 text-xs font-mono tracking-wider text-cream">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       
-      <!-- Live Window Status in Albuquerque MST -->
+      <!-- Live Window Status (Albuquerque MST) -->
       <div class="flex items-center gap-2.5">
-        <span id="statusIndicatorDot" class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse border-2 border-black shadow-[0_0_8px_#34d399]"></span>
-        <span id="liveStatusText" class="font-bold text-white uppercase tracking-widest text-[11px] sm:text-xs">
-          CALCULATING LIVE WINDOW STATUS...
+        <span id="statusIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]"></span>
+        <span id="liveStatusText" class="font-bold text-white uppercase tracking-wider text-[10px] sm:text-xs">
+          CHECKING NOB HILL WINDOW HOURS...
         </span>
       </div>
 
-      <!-- Center Ticker Note with Ben-Day Motifs -->
-      <div class="hidden md:flex items-center gap-3 text-cream/80 text-[11px] font-rounded font-semibold">
+      <!-- Center Info -->
+      <div class="hidden lg:flex items-center gap-3 text-cream/75 text-[11px] font-rounded font-semibold">
         <span>WALK-UP WINDOW</span>
-        <span class="text-hotPink">★</span>
+        <span class="text-hotPink">✦</span>
         <span>NOB HILL, ABQ</span>
-        <span class="text-hotPink">★</span>
-        <span>ROUTE 66 HERITAGE</span>
-        <span class="text-hotPink">★</span>
-        <span>FRESH BURRITOS DAILY</span>
+        <span class="text-hotPink">✦</span>
+        <span>NEW STICKER &amp; MERCH DROP</span>
       </div>
 
-      <!-- Action Quick Link -->
+      <!-- Quick Controls -->
       <div class="flex items-center gap-4 text-[11px]">
-        <button id="radioToggleBtn" class="flex items-center gap-1.5 text-hotPink hover:text-white transition-colors cursor-pointer" title="Toggle Lo-Fi Window Mixtape">
+        <button id="radioToggleBtn" type="button" class="flex items-center gap-1.5 text-hotPink hover:text-white transition-colors cursor-pointer font-bold" title="Toggle 70s Lo-Fi Window Jams">
           <span id="radioIcon">📻</span>
-          <span id="radioStatus">RADIO: OFF</span>
+          <span id="radioStatus">JAMS: OFF</span>
         </button>
         <a href="#hours" class="text-cream hover:text-hotPink transition-colors underline decoration-hotPink font-bold">
-          FIND THE WINDOW ↗
+          DIRECTIONS ↗
         </a>
       </div>
 
     </div>
   </aside>
 
-  <!-- ==================== HEADER & NAVBAR ==================== -->
-  <header class="relative z-40 max-w-7xl mx-auto px-6 pt-6 pb-4 flex flex-col md:flex-row items-center justify-between gap-6">
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="relative z-40 max-w-7xl mx-auto px-5 sm:px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-4">
     
-    <!-- Brand Logo Mark with Bold Black Ink Border & Hard Drop Shadow -->
-    <a href="#" class="group flex items-center gap-4" aria-label="LOVERBOY Home">
-      <div class="relative overflow-hidden rounded-2xl border-4 border-black hard-shadow-sm group-hover:scale-105 transition-all duration-300 bg-bgCard">
-        <img src="assets/brand/logo-arched.jpg" alt="LOVERBOY Neighborhood Coffee" class="h-14 sm:h-16 w-auto object-contain">
-      </div>
-      <img src="assets/brand/stamp-wax-seal.svg" alt="Loverboy Wax Seal" class="hidden sm:block w-11 h-11 stamp-wax-seal -ml-3 -mt-2 z-10" title="Certified Nob Hill Roast">
+    <!-- Transparent Official Brand Logo (No Box!) -->
+    <a href="#top" class="group flex items-center" aria-label="LOVERBOY Neighborhood Coffee Shop Home">
+      <img
+        src="assets/brand/art-logo.png"
+        alt="LOVERBOY Neighborhood Coffee Shop — Nob Hill, Albuquerque"
+        fetchpriority="high"
+        class="h-14 sm:h-16 md:h-[74px] w-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.85)] group-hover:scale-105 transition-transform duration-300"
+      >
     </a>
 
-    <!-- Navigation Menu (70s Rounded Vintage Typography) -->
-    <nav class="flex flex-wrap items-center justify-center gap-6 sm:gap-8 font-rounded font-bold text-sm sm:text-base tracking-wide text-cream">
-      <a href="#window" class="nav-item hover:text-hotPink transition-colors">THE WINDOW</a>
-      <a href="#mirror" class="nav-item hover:text-hotPink transition-colors">SELFIE MIRROR</a>
-      <a href="#menu" class="nav-item hover:text-hotPink transition-colors">THE MENU</a>
-      <a href="#hours" class="nav-item hover:text-hotPink transition-colors">HOURS &amp; VISIT</a>
+    <!-- Main Navigation -->
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-7 font-rounded font-semibold text-sm lg:text-base tracking-wide text-cream/95">
+      <a href="#merch" class="nav-link hover:text-hotPink transition-colors">Stickers &amp; Merch</a>
+      <a href="#menu" class="nav-link hover:text-hotPink transition-colors">Window Menu</a>
+      <a href="#mirror" class="nav-link hover:text-hotPink transition-colors">Selfie Mirror</a>
+      <a href="#hours" class="nav-link hover:text-hotPink transition-colors">Visit &amp; Hours</a>
     </nav>
 
-    <!-- Header Pop-Art Button with Tactile Push -->
-    <div class="flex items-center gap-3 relative">
-      <a href="#menu" class="btn-pop-cherry text-xs sm:text-sm font-bold uppercase tracking-wider py-2.5 px-6 rounded-full flex items-center gap-2">
-        <span>ORDER AT WINDOW</span>
+    <!-- Actions: Pick-up Bag + Menu CTA -->
+    <div class="flex items-center gap-3">
+      <button id="openBagBtn" type="button" class="btn-pop-outline px-4 py-2 rounded-full text-xs sm:text-sm flex items-center gap-2 cursor-pointer" aria-label="Open Window Pick-up Bag">
+        <span>🛍️</span>
+        <span class="hidden sm:inline">MERCH BAG</span>
+        <span id="bagCountBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-hotPink text-white font-mono text-[11px] font-bold border border-black">0</span>
+      </button>
+      <a href="#menu" class="btn-pop-cherry text-xs sm:text-sm uppercase tracking-wide py-2 px-5 rounded-full flex items-center gap-1.5">
+        <span>MENU</span>
         <span>☕</span>
       </a>
-      <img src="assets/brand/kiss-mark.svg" alt="Kiss Mark" class="hidden lg:block w-9 h-7 absolute -top-4 -right-4 die-cut-sticker-tilt-right pointer-events-none">
     </div>
 
   </header>
 
-  <!-- ==================== COMPONENT 1: HERO SECTION ==================== -->
-  <main>
-    <section id="window" class="relative z-10 max-w-7xl mx-auto px-6 pt-8 pb-20 lg:py-16 flex flex-col items-center text-center">
+  <main id="top">
+
+    <!-- ==================== SECTION 1: EDITORIAL HERO + INTERACTIVE ART STAGE ==================== -->
+    <section class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 pt-6 pb-16 lg:pt-10 lg:pb-24">
       
-      <!-- Floating Neo-Traditional Tattoo Flash Stickers (Swallow & Dagger Rose) -->
-      <div class="hidden lg:block absolute left-4 top-16 pointer-events-none">
-        <div class="animate-float" style="--rot: -7deg;">
-          <img src="assets/brand/tattoo-swallow-letter.svg" alt="Sailor Swallow with Love Letter" class="w-36 h-36 die-cut-sticker opacity-95 hover:opacity-100 transition-all">
-        </div>
-      </div>
+      <!-- Subtle Background Radial Glow -->
+      <div class="pointer-events-none absolute -top-10 right-0 w-[520px] h-[520px] rounded-full bg-hotPink/10 blur-[110px]" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-10 w-[440px] h-[440px] rounded-full bg-cherryRed/10 blur-[110px]" aria-hidden="true"></div>
 
-      <div class="hidden lg:block absolute right-4 top-20 pointer-events-none">
-        <div class="animate-float" style="--rot: 8deg;">
-          <img src="assets/brand/tattoo-rose-dagger.svg" alt="Tattoo Rose with Portafilter Dagger" class="w-36 h-36 die-cut-sticker opacity-95 hover:opacity-100 transition-all">
-        </div>
-      </div>
-
-      <!-- Monumental Master Brand Emblem in Pop-Art Screenprint Style -->
-      <div class="relative w-full max-w-3xl mx-auto mb-8 px-4">
-        <!-- Ambient Glowing Aura -->
-        <div class="absolute -inset-4 bg-gradient-to-r from-cherryRed/30 via-hotPink/40 to-burgundy/30 rounded-3xl blur-2xl opacity-60 pointer-events-none" aria-hidden="true"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10">
         
-        <!-- Master Brand Emblem Image with Glow & Hard Drop Shadow -->
-        <div class="relative z-10 master-emblem-glow group cursor-pointer">
-          <img src="assets/brand/loverboy-master-emblem.jpg" alt="LOVERBOY Neighborhood Coffee - Nob Hill, Albuquerque" class="w-full h-auto rounded-3xl border-4 border-black hard-shadow-pop-cherry transform group-hover:scale-[1.02] transition-transform duration-500">
+        <!-- Left Column: Brand Copy & Conversion CTAs -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
           
-          <!-- Animated Pop-Art Sparkles (✦) & Hearts -->
-          <span class="absolute -top-3 -left-3 text-3xl text-hotPink animate-twinkle pointer-events-none">✦</span>
-          <span class="absolute top-1/3 -right-4 text-2xl text-gold animate-twinkle pointer-events-none" style="animation-delay: 0.7s;">✦</span>
-          <span class="absolute -bottom-3 right-1/4 text-3xl text-cherryRed animate-twinkle pointer-events-none" style="animation-delay: 1.3s;">✦</span>
-        </div>
-      </div>
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy border-2 border-black shadow-[3px_3px_0px_#000] font-mono text-[11px] sm:text-xs tracking-widest text-cream uppercase">
+            <span class="text-hotPink">✦</span>
+            <span>Walk-Up Window • Nob Hill, Albuquerque</span>
+            <span class="text-hotPink">✦</span>
+          </div>
 
-      <!-- Subhead Narrative (Warm Linen Fredoka Rounded Typography) -->
-      <p class="max-w-2xl text-base sm:text-lg text-cream/90 font-rounded font-medium leading-relaxed mb-8">
-        Albuquerque’s walk-up coffee window on historic Route 66 in Nob Hill. We pull killer espresso, whip sweet strawberry cold cream, and serve warm green chile breakfast burritos straight through the glass.
-      </p>
+          <h1 class="hero-headline text-5xl sm:text-6xl xl:text-[4.6rem] tracking-tight">
+            Grab, Sip &amp;<br>
+            <span class="hero-headline-pink">Fall in Love.</span>
+          </h1>
 
-      <!-- Primary Pop-Art CTAs with Bold Ink Borders & Hard Shadows -->
-      <div class="flex flex-wrap items-center justify-center gap-6 mb-16 relative">
-        
-        <!-- [View Window Menu] CTA -->
-        <a href="#menu" class="btn-pop-cherry text-sm sm:text-base tracking-wider py-4 px-8 rounded-full flex items-center gap-2">
-          <span>VIEW WINDOW MENU</span>
-          <span>📋</span>
-        </a>
+          <p class="text-base sm:text-lg text-cream/85 font-rounded font-normal leading-relaxed max-w-xl mx-auto lg:mx-0">
+            Albuquerque’s neighborhood walk-up espresso window on historic Route 66. Pulled-to-order espresso, scratch strawberry cream lattes, warm Hatch green chile burritos — plus our <strong class="text-hotPink font-semibold">brand-new original sticker &amp; merch collection</strong>.
+          </p>
 
-        <!-- [Find the Window / Get Directions] CTA -->
-        <a href="#hours" class="btn-pop-pink text-sm sm:text-base tracking-wider py-4 px-8 rounded-full flex items-center gap-2">
-          <span>FIND THE WINDOW / DIRECTIONS</span>
-          <span>📍</span>
-        </a>
+          <!-- Primary CTAs -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#merch" class="btn-pop-pink text-sm sm:text-base tracking-wide py-3.5 px-7 rounded-full flex items-center gap-2">
+              <span>EXPLORE STICKERS &amp; MERCH</span>
+              <span>✦</span>
+            </a>
+            <a href="#menu" class="btn-pop-cream text-sm sm:text-base tracking-wide py-3.5 px-7 rounded-full flex items-center gap-2">
+              <span>VIEW WINDOW MENU</span>
+              <span>☕</span>
+            </a>
+          </div>
 
-      </div>
-
-      <!-- Centerpiece Visual: Storefront Facade & Cupid's Brew Pop-Art Display -->
-      <div class="relative w-full max-w-5xl mx-auto">
-        
-        <!-- Pop-Art Frame Container with Ben-Day Dots Background & Bold 4px Ink Border -->
-        <div class="relative rounded-[2.5rem] border-4 border-black hard-shadow-pop-cherry bg-[#180e10] bg-benday-dark p-6 sm:p-10 overflow-hidden">
-          
-          <!-- Overlapping Die-Cut Stickers Pinned on Frame Corners -->
-          <img src="assets/brand/heart-sunglasses.svg" alt="Heart Sunglasses Sticker" class="absolute -top-3 -left-3 w-20 h-12 die-cut-sticker-tilt-left z-30 pointer-events-none">
-          <img src="assets/brand/stamp-wax-seal.svg" alt="Wax Seal" class="absolute -top-4 -right-4 w-16 h-16 stamp-wax-seal z-30 opacity-95 hidden sm:block">
-          <img src="assets/brand/kiss-mark.svg" alt="Kiss" class="absolute -bottom-3 -left-2 w-14 h-10 die-cut-sticker z-30 opacity-90">
-
-          <!-- Top Window Lintel Ribbon / Screenprint Stamp -->
-          <div class="flex items-center justify-between border-b-2 border-black pb-4 mb-8 font-mono text-xs text-cream bg-black/40 px-4 py-2 rounded-xl">
-            <div class="flex items-center gap-2">
-              <span class="w-3.5 h-3.5 rounded-full bg-cherryRed border border-black"></span>
-              <span class="w-3.5 h-3.5 rounded-full bg-hotPink border border-black"></span>
-              <span class="w-3.5 h-3.5 rounded-full bg-gold border border-black"></span>
-              <span class="ml-2 font-bold tracking-widest text-cream">WALK-UP WINDOW #01 // NOB HILL, ABQ</span>
+          <!-- Quick Proof Strip -->
+          <div class="pt-4 grid grid-cols-3 gap-3 max-w-lg mx-auto lg:mx-0 font-mono text-[11px]">
+            <div class="p-3 rounded-2xl bg-bgCard/90 border-2 border-black shadow-[3px_3px_0px_#000]">
+              <div class="text-hotPink font-bold text-sm">6 DROPS</div>
+              <div class="text-cream/70 mt-0.5">Original Art</div>
             </div>
-            <div class="text-hotPink tracking-widest font-bold">
-              HISTORIC ROUTE 66 CORRIDOR
+            <div class="p-3 rounded-2xl bg-bgCard/90 border-2 border-black shadow-[3px_3px_0px_#000]">
+              <div class="text-gold font-bold text-sm">7AM MST</div>
+              <div class="text-cream/70 mt-0.5">Pouring Daily</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-bgCard/90 border-2 border-black shadow-[3px_3px_0px_#000]">
+              <div class="text-emerald-400 font-bold text-sm">ROUTE 66</div>
+              <div class="text-cream/70 mt-0.5">Nob Hill, NM</div>
             </div>
           </div>
 
-          <!-- Dual Visual Display: Storefront Photo + Cupid's Brew Artwork -->
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        </div>
+
+        <!-- Right Column: Interactive Official Artwork Stage -->
+        <div class="lg:col-span-6 flex flex-col items-center">
+          
+          <!-- Main Floating Transparent Artwork (No clunky box!) -->
+          <div class="relative w-full max-w-md sm:max-w-lg flex flex-col items-center justify-center py-4">
             
-            <!-- Left: Authentic Storefront at Dusk (with 3.5px Ink Border + Hard Drop Shadow) -->
-            <div class="md:col-span-7 space-y-4">
-              <div class="relative group cursor-pointer overflow-hidden rounded-2xl border-4 border-black hard-shadow-md">
-                <img src="assets/brand/window-storefront.jpg" alt="Loverboy Walk-up Window in Nob Hill at Dusk" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
-                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                  <span class="bg-black border-2 border-hotPink px-3 py-1 rounded-full text-[10px] font-mono text-hotPink font-bold">
-                    ● PHYSICAL STOREFRONT // NOB HILL
-                  </span>
-                  <span class="text-xs font-mono text-cream font-bold bg-black/70 px-2 py-0.5 rounded">
-                    CEDAR BENCHES
-                  </span>
-                </div>
-              </div>
+            <!-- Subtle Halftone Halo Behind Art -->
+            <div class="absolute inset-6 rounded-full bg-gradient-to-tr from-burgundy/60 via-hotPink/15 to-cherryRed/20 blur-2xl pointer-events-none" aria-hidden="true"></div>
+            <div class="absolute inset-8 rounded-full halftone-bg opacity-80 pointer-events-none" aria-hidden="true"></div>
 
-              <!-- Storefront Narrative Note -->
-              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-black border-2 border-black text-xs font-mono text-cream/90">
-                <span class="text-lg">🪟</span>
-                <span>Step up to the window, soak in the Nob Hill breeze on our cedar benches, and look inside for the neon lips!</span>
-              </div>
+            <!-- Interactive Hero Art Display -->
+            <div id="heroArtStage" class="hero-art-stage relative z-10 w-full flex flex-col items-center cursor-pointer" title="Click to inspect artwork">
+              <img
+                id="heroMainArtImg"
+                src="assets/brand/art-lips.png"
+                alt="LOVERBOY — Bite The Rose Official Artwork"
+                fetchpriority="high"
+                class="art-float animate-float w-[84%] sm:w-[88%] max-h-[430px] object-contain select-none"
+                style="--rot: -1.5deg;"
+              >
             </div>
 
-            <!-- Right: Cupid's Brew Brand Graphic + Perks -->
-            <div class="md:col-span-5 text-left space-y-5">
-              
-              <div class="relative group overflow-hidden rounded-2xl border-4 border-black hard-shadow-md bg-black">
-                <img src="assets/brand/graphic-cupid.jpg" alt="Cupid's Brew - Coffee & Mischief" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500">
-                <div class="absolute bottom-2 left-2 bg-black px-3 py-1 rounded-full border border-hotPink text-[10px] font-mono text-hotPink font-bold">
-                  NOB HILL MASCOT ✦
-                </div>
-              </div>
-
-              <!-- Quick Perks Tags with Screenprint Borders -->
-              <div class="grid grid-cols-2 gap-3 pt-2 font-rounded font-bold text-xs">
-                <div class="p-3 rounded-xl bg-black border-2 border-black text-cream hover:border-hotPink transition-colors">
-                  <span class="text-hotPink block text-sm mb-0.5">⚡ 100% ARABICA</span>
-                  Fresh Roasted Weekly
-                </div>
-                <div class="p-3 rounded-xl bg-black border-2 border-black text-cream hover:border-hotPink transition-colors">
-                  <span class="text-hotPink block text-sm mb-0.5">🍓 SWEET CREAM</span>
-                  Scratch Strawberry
-                </div>
-                <div class="p-3 rounded-xl bg-black border-2 border-black text-cream hover:border-hotPink transition-colors">
-                  <span class="text-hotPink block text-sm mb-0.5">🌯 NM BURRITOS</span>
-                  Hatch Green Chile
-                </div>
-                <div class="p-3 rounded-xl bg-black border-2 border-black text-cream hover:border-hotPink transition-colors">
-                  <span class="text-hotPink block text-sm mb-0.5">🪞 SELFIE SPOT</span>
-                  Tag @loverboycoffee
-                </div>
-              </div>
-
-              <a href="#mirror" class="inline-flex items-center gap-2 text-xs font-display text-hotPink hover:text-white transition-colors pt-1">
-                <span>CHECK OUT THE INTERACTIVE SELFIE MIRROR</span>
-                <span>→</span>
-              </a>
+            <!-- Active Piece Caption Tag -->
+            <div class="relative z-20 -mt-2 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/90 border-2 border-hotPink/70 shadow-[3px_3px_0px_#000] font-mono text-[11px]">
+              <span class="text-hotPink font-bold">ORIGINAL ART</span>
+              <span class="text-cream/40">/</span>
+              <span id="heroArtTitle" class="text-cream font-bold uppercase">BITE THE ROSE</span>
+              <span class="text-cream/40">•</span>
+              <span id="heroArtTag" class="text-gold">STICKER &amp; MERCH</span>
             </div>
 
+          </div>
+
+          <!-- 6-Piece Interactive Switcher Strip -->
+          <div class="mt-5 w-full max-w-lg">
+            <div class="text-center font-mono text-[10px] tracking-widest uppercase text-cream/55 mb-2.5">
+              TAP TO PREVIEW ALL 6 ORIGINAL ARTWORKS
+            </div>
+            <div id="heroArtThumbs" class="grid grid-cols-6 gap-2 sm:gap-2.5">
+              <button type="button" class="art-thumb-btn is-active rounded-xl p-1.5 cursor-pointer flex items-center justify-center aspect-square" data-art-id="lips" title="Bite The Rose">
+                <img src="assets/brand/art-lips.png" alt="Bite The Rose" class="w-full h-full object-contain">
+              </button>
+              <button type="button" class="art-thumb-btn rounded-xl p-1.5 cursor-pointer flex items-center justify-center aspect-square" data-art-id="cheers" title="Tattooed Cheers">
+                <img src="assets/brand/art-cheers.png" alt="Tattooed Cheers" class="w-full h-full object-contain">
+              </button>
+              <button type="button" class="art-thumb-btn rounded-xl p-1.5 cursor-pointer flex items-center justify-center aspect-square" data-art-id="heart" title="Pierced Heart">
+                <img src="assets/brand/art-heart.png" alt="Pierced Heart" class="w-full h-full object-contain">
+              </button>
+              <button type="button" class="art-thumb-btn rounded-xl p-1.5 cursor-pointer flex items-center justify-center aspect-square" data-art-id="cupid" title="Cool Cupid">
+                <img src="assets/brand/art-cupid.png" alt="Cool Cupid" class="w-full h-full object-contain">
+              </button>
+              <button type="button" class="art-thumb-btn rounded-xl p-1.5 cursor-pointer flex items-center justify-center aspect-square" data-art-id="skull" title="Caffeinated Till Death">
+                <img src="assets/brand/art-skull.png" alt="Caffeinated Till Death" class="w-full h-full object-contain">
+              </button>
+              <button type="button" class="art-thumb-btn rounded-xl p-1.5 cursor-pointer flex items-center justify-center aspect-square" data-art-id="logo" title="The Official Seal">
+                <img src="assets/brand/art-logo.png" alt="The Official Seal" class="w-full h-full object-contain">
+              </button>
+            </div>
           </div>
 
         </div>
 
       </div>
-
     </section>
 
-    <!-- ==================== COMPONENT 2: THE VIBE & "SELFIE MIRROR" ==================== -->
-    <section id="mirror" class="relative z-10 py-24 bg-[#140b0d] border-y-4 border-black overflow-hidden">
-      
-      <!-- Background Ben-Day & Coffee Ring Accents -->
-      <div class="absolute inset-0 bg-benday-dots opacity-15 pointer-events-none" aria-hidden="true"></div>
-      <img src="assets/brand/stamp-coffee-ring.svg" alt="Coffee Ring" class="absolute -left-20 top-10 w-96 h-96 opacity-20 blend-screen pointer-events-none" aria-hidden="true">
-      <img src="assets/brand/kiss-mark.svg" alt="Kiss" class="absolute right-10 bottom-10 w-36 h-28 opacity-25 die-cut-sticker-tilt-right pointer-events-none" aria-hidden="true">
+    <!-- ==================== MARQUEE POP DIVIDER ==================== -->
+    <div class="relative z-20 bg-cherryRed border-y-4 border-black py-3 overflow-hidden select-none">
+      <div class="marquee-track font-display text-lg sm:text-xl tracking-wide text-cream flex items-center gap-8">
+        <span>LOVERBOY NEIGHBORHOOD COFFEE SHOP</span>
+        <span class="text-black">✦</span>
+        <span>NOB HILL • ALBUQUERQUE, NM</span>
+        <span class="text-black">✦</span>
+        <span>ORIGINAL STICKERS &amp; MERCH DROP</span>
+        <span class="text-black">✦</span>
+        <span>GRAB, SIP &amp; FALL IN LOVE</span>
+        <span class="text-black">✦</span>
+        <span>ROUTE 66 WALK-UP WINDOW</span>
+        <span class="text-black">✦</span>
+        <span>LOVERBOY NEIGHBORHOOD COFFEE SHOP</span>
+        <span class="text-black">✦</span>
+        <span>NOB HILL • ALBUQUERQUE, NM</span>
+        <span class="text-black">✦</span>
+        <span>ORIGINAL STICKERS &amp; MERCH DROP</span>
+        <span class="text-black">✦</span>
+        <span>GRAB, SIP &amp; FALL IN LOVE</span>
+        <span class="text-black">✦</span>
+        <span>ROUTE 66 WALK-UP WINDOW</span>
+        <span class="text-black">✦</span>
+      </div>
+    </div>
 
-      <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <!-- ==================== SECTION 2: OFFICIAL STICKERS & MERCH DROP ==================== -->
+    <section id="merch" class="relative z-10 py-20 lg:py-28 bg-[#10080a] halftone-bg-subtle">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6">
         
-        <!-- Section Header with Ben-Day Badge -->
-        <div class="text-center max-w-3xl mx-auto mb-16">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cherryRed border-2 border-black text-cream font-mono text-xs tracking-widest uppercase mb-4 hard-shadow-sm">
-            <span>♥ STREET CULTURE &amp; COMMUNITY ♥</span>
+        <!-- Header & Mode Switcher -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+          <div class="max-w-2xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-hotPink text-white border-2 border-black shadow-[3px_3px_0px_#000] font-mono text-[11px] font-bold uppercase tracking-widest">
+              <span>✦ OFFICIAL SERIES 01 DROP</span>
+            </div>
+            <h2 class="section-title text-4xl sm:text-5xl lg:text-6xl">
+              Original Stickers &amp; Merch
+            </h2>
+            <p class="text-cream/80 font-rounded text-base sm:text-lg leading-relaxed">
+              Every illustration below is original Loverboy artwork — printed in small batches as waterproof die-cut vinyl stickers, heavyweight 280gsm tees, and Route 66 canvas totes. Pick up right at our Nob Hill window.
+            </p>
           </div>
-          <h2 class="bubble-puff-title text-4xl sm:text-5xl lg:text-6xl text-cream mb-4">
-            THE NOB HILL SELFIE MIRROR
+
+          <!-- Interactive Presentation Toggle (Transforms all 6 cards live!) -->
+          <div class="flex flex-col sm:items-end gap-2">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-cream/60 font-bold">PREVIEW FORMAT ON ALL 6 DESIGNS:</span>
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Merch Preview Format">
+              <button type="button" class="mode-pill is-active px-4 py-2 rounded-full font-rounded font-bold text-xs sm:text-sm cursor-pointer" data-merch-mode="sticker">
+                🏷️ Die-Cut Stickers ($4)
+              </button>
+              <button type="button" class="mode-pill px-4 py-2 rounded-full font-rounded font-bold text-xs sm:text-sm cursor-pointer" data-merch-mode="tee">
+                👕 Heavyweight Tee ($34)
+              </button>
+              <button type="button" class="mode-pill px-4 py-2 rounded-full font-rounded font-bold text-xs sm:text-sm cursor-pointer" data-merch-mode="tote">
+                👜 Canvas Tote ($24)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6-Card Official Art & Merch Grid (Rendered cleanly via HTML with live JS format switching) -->
+        <div id="merchGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Cards populated / enhanced with reusable garment SVG mockups by main.js so markup stays DRY and ultra-snappy -->
+        </div>
+
+        <!-- Full 6-Sticker Pack Collector's Bundle Banner -->
+        <div class="mt-12 rounded-[2rem] bg-gradient-to-r from-burgundy via-[#4e0e1c] to-burgundy border-4 border-black hard-card-pink p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+            <!-- Stacked Mini Fan of the 6 Real Stickers -->
+            <div class="flex items-center -space-x-5 flex-shrink-0 py-1">
+              <img src="assets/brand/art-lips.png" alt="Bite The Rose" class="w-16 h-16 object-contain -rotate-12 drop-shadow-[0_6px_8px_rgba(0,0,0,0.85)]">
+              <img src="assets/brand/art-cheers.png" alt="Tattooed Cheers" class="w-16 h-16 object-contain rotate-6 drop-shadow-[0_6px_8px_rgba(0,0,0,0.85)]">
+              <img src="assets/brand/art-skull.png" alt="Caffeinated Till Death" class="w-16 h-16 object-contain -rotate-6 drop-shadow-[0_6px_8px_rgba(0,0,0,0.85)]">
+              <img src="assets/brand/art-cupid.png" alt="Cool Cupid" class="w-16 h-16 object-contain rotate-12 drop-shadow-[0_6px_8px_rgba(0,0,0,0.85)]">
+            </div>
+            <div>
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-gold text-black font-mono text-[10px] font-bold uppercase tracking-wider border border-black mb-1.5">
+                COLLECTOR’S BUNDLE • SAVE $6
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl text-cream">
+                The Complete 6-Sticker Pack — $18
+              </h3>
+              <p class="text-sm text-cream/80 font-rounded mt-1">
+                All 6 original weatherproof vinyl die-cut stickers bundled in a wax-stamped glassine sleeve. Ready for laptops, Yeti cups &amp; bumpers.
+              </p>
+            </div>
+          </div>
+
+          <button id="addFullBundleBtn" type="button" class="btn-pop-cream px-7 py-4 rounded-full text-sm sm:text-base whitespace-nowrap cursor-pointer flex items-center gap-2">
+            <span>ADD ALL 6 STICKERS ($18)</span>
+            <span>✦</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: THE WALK-UP WINDOW & MENU ==================== -->
+    <section id="menu" class="relative z-10 py-20 lg:py-28 bg-bgDark border-t-4 border-black overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
+
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-burgundy border-2 border-black shadow-[3px_3px_0px_#000] font-mono text-xs tracking-widest uppercase text-cream">
+            <span>GRAB &amp; GO CLASSICS</span>
+          </div>
+          <h2 class="section-title text-4xl sm:text-5xl lg:text-6xl">
+            The Window Menu
           </h2>
-          <p class="text-base sm:text-lg text-cream/90 font-rounded font-medium">
-            "Check your reflection, tag <strong class="text-hotPink font-bold">@loverboycoffee</strong>, spread the love."
+          <p class="text-base sm:text-lg text-cream/80 font-rounded">
+            Pulled on a calibrated Synesso straight through our Nob Hill walk-up window. Click any item for tasting notes &amp; milk options.
+          </p>
+        </div>
+
+        <!-- Storefront Editorial Feature Strip -->
+        <div class="mb-12 rounded-[2rem] bg-bgCard border-4 border-black hard-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-6 relative min-h-[250px] overflow-hidden border-b-4 lg:border-b-0 lg:border-r-4 border-black">
+            <img
+              src="assets/brand/window-storefront.jpg"
+              alt="LOVERBOY Walk-up Window in Nob Hill, Albuquerque at dusk"
+              loading="lazy"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-black/90 border border-hotPink text-[10px] font-mono text-hotPink font-bold">
+                ● WALK-UP WINDOW #01 • ROUTE 66
+              </span>
+              <span class="px-2.5 py-1 rounded bg-black/80 text-[10px] font-mono text-cream font-bold">
+                CEDAR BENCH SEATING
+              </span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5 relative overflow-hidden">
+            <div class="space-y-3 relative z-10">
+              <span class="font-mono text-xs text-hotPink font-bold tracking-widest uppercase">// THE NOB HILL RITUAL</span>
+              <h3 class="font-display text-2xl sm:text-3xl text-cream">
+                No Lines, Just Good Vibes &amp; Loud Espresso.
+              </h3>
+              <p class="text-sm text-cream/80 font-rounded leading-relaxed">
+                Step up to the black-and-cherry facade off Central Ave, grab your cup &amp; a warm Hatch green chile burrito, snap a flick in our exterior selfie mirror, and take home a sticker from our Series 01 drop.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-[11px] relative z-10">
+              <div class="p-2.5 rounded-xl bg-black/70 border border-cream/15 text-center">
+                <div class="text-hotPink font-bold">90 SEC</div>
+                <div class="text-cream/65 text-[10px]">Avg Pour</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-black/70 border border-cream/15 text-center">
+                <div class="text-gold font-bold">OAT &amp; ALMOND</div>
+                <div class="text-cream/65 text-[10px]">Always On Bar</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-black/70 border border-cream/15 text-center">
+                <div class="text-emerald-400 font-bold">HATCH CHILE</div>
+                <div class="text-cream/65 text-[10px]">Daily Burritos</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-black/70 border border-cream/15 text-center">
+                <div class="text-hotPink font-bold">DOG FRIENDLY</div>
+                <div class="text-cream/65 text-[10px]">Free Pup Cups</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diner / Vintage Burgundy Chalkboard Menu Frame -->
+        <div class="relative rounded-[2.5rem] bg-[#240a10] border-4 border-black hard-card-cherry p-6 sm:p-10">
+
+          <!-- Floating Transparent Official Artworks Accented Organically -->
+          <img src="assets/brand/art-skull.png" alt="" aria-hidden="true" loading="lazy" class="hidden xl:block absolute -top-14 -right-10 w-36 h-auto pointer-events-none rotate-6 drop-shadow-[0_12px_18px_rgba(0,0,0,0.8)]">
+          <img src="assets/brand/art-cheers.png" alt="" aria-hidden="true" loading="lazy" class="hidden xl:block absolute -bottom-14 -left-10 w-36 h-auto pointer-events-none -rotate-6 drop-shadow-[0_12px_18px_rgba(0,0,0,0.8)]">
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-9">
+
+            <!-- Column 1: ESPRESSO BAR -->
+            <div class="space-y-5">
+              <div class="border-b-2 border-cream/20 pb-3 flex items-center justify-between">
+                <h3 class="font-display text-2xl text-cream tracking-wide">Espresso Bar</h3>
+                <span class="text-[11px] font-mono font-bold text-hotPink bg-black px-2.5 py-0.5 rounded-full border border-black">HOT / ICED</span>
+              </div>
+
+              <button type="button" class="menu-item w-full text-left group cursor-pointer block" onclick="openMenuDetail('Double Shot', '$3.75', 'Single origin seasonal espresso pulled short with dense crema and notes of dark cacao, brown sugar, and dried cherry.', 'Zero Sugar • Dairy-Free • 2oz', 'assets/brand/art-skull.png')">
+                <div class="flex justify-between items-baseline gap-2">
+                  <span class="font-rounded font-bold text-lg text-cream group-hover:text-hotPink transition-colors">Double Shot</span>
+                  <span class="flex-grow border-b-2 border-dotted border-cream/25 mx-2"></span>
+                  <span class="font-mono font-bold text-gold">$3.75</span>
+                </div>
+                <p class="text-xs text-cream/70 font-rounded mt-0.5">Seasonal single origin with dark cocoa &amp; candied pecan notes.</p>
+              </button>
+
+              <button type="button" class="menu-item w-full text-left group cursor-pointer block" onclick="openMenuDetail('Americano', '$4.25', 'Double espresso shot lengthened with crisp hot mountain water or poured over craft ice cubes.', 'Clean &amp; Crisp • Zero Sugar • 12oz', 'assets/brand/art-skull.png')">
+                <div class="flex justify-between items-baseline gap-2">
+                  <span class="font-rounded font-bold text-lg text-cream group-hover:text-hotPink transition-colors">Americano</span>
+                  <span class="flex-grow border-b-2 border-dotted border-cream/25 mx-2"></span>
+                  <span class="font-mono font-bold text-gold">$4.25</span>
+                </div>
+                <p class="text-xs text-cream/70 font-rounded mt-0.5">Long black with rich aroma and bright clarity.</p>
+              </button>
+
+              <button type="button" class="menu-item w-full text-left group cursor-pointer block" onclick="openMenuDetail('Cortado', '$4.75', 'Equal parts velvety double espresso and silky micro-foamed whole or oat milk served warm.', 'Classic 1:1 Ratio • 4oz • Silky', 'assets/brand/art-cheers.png')">
+                <div class="flex justify-between items-baseline gap-2">
+                  <span class="font-rounded font-bold text-lg text-cream group-hover:text-hotPink transition-colors">Cortado</span>
+                  <span class="flex-grow border-b-2 border-dotted border-cream/25 mx-2"></span>
+                  <span class="font-mono font-bold text-gold">$4.75</span>
+                </div>
+                <p class="text-xs text-cream/70 font-rounded mt-0.5">Equal parts double espresso &amp; silky textured milk (4oz).</p>
+              </button>
+
+              <button type="button" class="menu-item w-full text-left group cursor-pointer block" onclick="openMenuDetail('Vanilla Bean Latte', '$6.00', 'Double shot of espresso, house-scraped Madagascar vanilla bean syrup, and organic steamed milk.', 'Real Vanilla Pods • Window Favorite • 12oz / 16oz', 'assets/brand/art-heart.png')">
+                <div class="flex justify-between items-baseline gap-2">
+                  <span class="font-rounded font-bold text-lg text-cream group-hover:text-hotPink transition-colors">Vanilla Bean Latte</span>
+                  <span class="flex-grow border-b-2 border-dotted border-cream/25 mx-2"></span>
+                  <span class="font-mono font-bold text-gold">$6.00</span>
+                </div>
+                <p class="text-xs text-cream/70 font-rounded mt-0.5">Scratch Madagascar vanilla bean syrup &amp; double espresso.</p>
+              </button>
+
+              <button type="button" class="menu-item w-full text-left group cursor-pointer block" onclick="openMenuDetail('Dark Mocha', '$6.25', 'Valrhona 70% dark chocolate melted straight into fresh double espresso with textured milk and cocoa dust.', 'Valrhona Dark Chocolate • Rich &amp; Velvety • 12oz / 16oz', 'assets/brand/art-skull.png')">
+                <div class="flex justify-between items-baseline gap-2">
+                  <span class="font-rounded font-bold text-lg text-cream group-hover:text-hotPink transition-colors">Dark Mocha</span>
+                  <span class="flex-grow border-b-2 border-dotted border-cream/25 mx-2"></span>
+                  <span class="font-mono font-bold text-gold">$6.25</span>
+                </div>
+                <p class="text-xs text-cream/70 font-rounded mt-0.5">70% Valrhona dark chocolate melted into double espresso.</p>
+              </button>
+            </div>
+
+            <!-- Column 2: COLD FAVORITES -->
+            <div class="space-y-5">
+              <div class="border-b-2 border-cream/20 pb-3 flex items-center justify-between">
+                <h3 class="font-display text-2xl text-cream tracking-wide">Cold Favorites</h3>
+                <span class="text-[11px] font-mono font-bold text-hotPink bg-black px-2.5 py-0.5 rounded-full border border-black">CRAFT ICE</span>
+              </div>
+
+              <!-- Highlighted Signature Drink -->
+              <button type="button" class="menu-item w-full text-left group cursor-pointer p-4 rounded-2xl bg-[#380b15] border-2 border-black shadow-[4px_4px_0px_#000,7px_7px_0px_#FF2E88] flex gap-3.5 items-center" onclick="openMenuDetail('Strawberry Cream Iced Latte', '$6.75', 'Our undisputed signature drink: house-simmered organic strawberry compote over craft ice, cold whole or oat milk, fresh double espresso float, and whipped sweet cream.', '★ LOVERBOY SIGNATURE DRINK • Nob Hill Must-Try', 'assets/brand/art-lips.png')">
+                <img src="assets/brand/art-lips.png" alt="Loverboy Signature" loading="lazy" class="w-16 h-16 object-contain flex-shrink-0 drop-shadow-[0_4px_8px_rgba(0,0,0,0.75)]">
+                <div class="flex-grow min-w-0">
+                  <div class="inline-block px-2 py-0.5 rounded-full bg-hotPink text-white font-mono font-bold text-[9px] tracking-widest border border-black mb-1">
+                    ★ HOUSE SIGNATURE
+                  </div>
+                  <div class="flex justify-between items-baseline gap-2">
+                    <span class="font-rounded font-bold text-base sm:text-lg text-white group-hover:text-hotPink transition-colors leading-tight">Strawberry Cream Latte</span>
+                    <span class="font-mono font-bold text-gold flex-shrink-0">$6.75</span>
+                  </div>
+                  <p class="text-xs text-cream/85 font-rounded mt-1">Scratch strawberry purée, cold sweet foam &amp; espresso float.</p>
+                </div>
+              </button>
+
+              <button type="button" class="menu-item w-full text-left group cursor-pointer block" onclick="openMenuDetail('Flash Cold Brew', '$5.50', '18-hour slow steep with dual-stage filtration. Chocolatey, impossibly smooth, and zero bitter bite.', '18-Hour Slow Steep • Ultra-Smooth • 16oz', 'assets/brand/art-skull.png')">
+                <div class="flex justify-between items-baseline gap-2">
+                  <span class="font-rounded font-bold text-lg text-cream group-hover:text-hotPink transition-colors">Flash Cold Brew</span>
+                  <span class="flex-grow border-b-2 border-dotted border-cream/25 mx-2"></span>
+                  <span class="font-mono font-bold text-gold">$5.50</span>
+                </div>
+                <p class="text-xs text-cream/70 font-rounded mt-0.5">18-hour slow steep over craft ice. Smooth &amp; punchy.</p>
+              </button>
+
+              <button type="button" class="menu-item w-full text-left group cursor-pointer block" onclick="openMenuDetail('Espresso Tonic', '$6.25', 'Chilled Fever-Tree tonic water, double espresso float, and fresh expressed orange peel.', 'Sparkling Citrus • Afternoon Refresher • 12oz', 'assets/brand/art-cheers.png')">
+                <div class="flex justify-between items-baseline gap-2">
+                  <span class="font-rounded font-bold text-lg text-cream group-hover:text-hotPink transition-colors">Espresso Tonic</span>
+                  <span class="flex-grow border-b-2 border-dotted border-cream/25 mx-2"></span>
+                  <span class="font-mono font-bold text-gold">$6.25</span>
+                </div>
+                <p class="text-xs text-cream/70 font-rounded mt-0.5">Fever-Tree tonic, double espresso float &amp; candied citrus.</p>
+              </button>
+
+              <div class="p-3.5 rounded-xl bg-black/75 border-2 border-black text-xs font-mono space-y-1.5">
+                <div class="text-hotPink font-bold">ADD-ONS &amp; MILKS:</div>
+                <div class="text-cream/80 flex justify-between"><span>Oat / Almond Milk</span><span class="text-gold font-bold">+$0.85</span></div>
+                <div class="text-cream/80 flex justify-between"><span>Extra Espresso Shot</span><span class="text-gold font-bold">+$1.25</span></div>
+                <div class="text-cream/80 flex justify-between"><span>Strawberry Sweet Cold Foam</span><span class="text-gold font-bold">+$1.50</span></div>
+              </div>
+            </div>
+
+            <!-- Column 3: BITES & BAKERY -->
+            <div class="space-y-5">
+              <div class="border-b-2 border-cream/20 pb-3 flex items-center justify-between">
+                <h3 class="font-display text-2xl text-cream tracking-wide">Bites &amp; Bakery</h3>
+                <span class="text-[11px] font-mono font-bold text-hotPink bg-black px-2.5 py-0.5 rounded-full border border-black">WARM DAILY</span>
+              </div>
+
+              <button type="button" class="menu-item w-full text-left group cursor-pointer p-3.5 rounded-xl bg-black/60 border-2 border-black hover:border-hotPink transition-colors block" onclick="openMenuDetail('NM Green Chile Breakfast Burrito', '$8.50', 'Wrapped warm every morning in Albuquerque: fluffy eggs, crispy papitas, melted sharp cheddar, and flame-roasted Hatch green chile.', 'Albuquerque Staple • Authentic Hatch Green Chile', 'assets/brand/art-cupid.png')">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="text-xs">🌶️</span>
+                  <span class="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">ABQ LOCAL STAPLE</span>
+                </div>
+                <div class="flex justify-between items-baseline gap-2">
+                  <span class="font-rounded font-bold text-lg text-cream group-hover:text-hotPink transition-colors">Green Chile Burrito</span>
+                  <span class="flex-grow border-b-2 border-dotted border-cream/25 mx-2"></span>
+                  <span class="font-mono font-bold text-gold">$8.50</span>
+                </div>
+                <p class="text-xs text-cream/75 font-rounded mt-0.5">Hatch green chile, egg, crispy papitas, cheddar &amp; house salsa.</p>
+              </button>
+
+              <button type="button" class="menu-item w-full text-left group cursor-pointer block" onclick="openMenuDetail('Daily Pastries', '$4.50', 'Fresh every morning from local ABQ bakers: laminated butter croissants, cardamom buns, and sourdough cookies.', 'Baked Fresh Daily • Limited Window Supply', 'assets/brand/art-cupid.png')">
+                <div class="flex justify-between items-baseline gap-2">
+                  <span class="font-rounded font-bold text-lg text-cream group-hover:text-hotPink transition-colors">Daily Pastries</span>
+                  <span class="flex-grow border-b-2 border-dotted border-cream/25 mx-2"></span>
+                  <span class="font-mono font-bold text-gold">$4.50</span>
+                </div>
+                <p class="text-xs text-cream/70 font-rounded mt-0.5">Butter croissants, cardamom morning buns &amp; sourdough cookies.</p>
+              </button>
+
+              <button type="button" class="menu-item w-full text-left group cursor-pointer block" onclick="openMenuDetail('Cherry Almond Scone', '$4.75', 'Tender cream scone packed with tart dried cherries and finished with a toasted almond glaze.', 'Tart &amp; Sweet • Pairs Best With Americano', 'assets/brand/art-heart.png')">
+                <div class="flex justify-between items-baseline gap-2">
+                  <span class="font-rounded font-bold text-lg text-cream group-hover:text-hotPink transition-colors">Cherry Almond Scone</span>
+                  <span class="flex-grow border-b-2 border-dotted border-cream/25 mx-2"></span>
+                  <span class="font-mono font-bold text-gold">$4.75</span>
+                </div>
+                <p class="text-xs text-cream/70 font-rounded mt-0.5">Tart red cherries, toasted almond glaze &amp; crisp crust.</p>
+              </button>
+
+              <!-- Sticker Combo Teaser inside Menu -->
+              <div class="p-4 rounded-2xl bg-gradient-to-br from-cherryRed/25 to-black/80 border-2 border-black flex items-center gap-3">
+                <img src="assets/brand/art-cupid.png" alt="Cool Cupid Sticker" loading="lazy" class="w-12 h-12 object-contain flex-shrink-0">
+                <div class="font-mono text-[11px] leading-snug">
+                  <div class="text-hotPink font-bold">GRAB A STICKER AT THE GLASS!</div>
+                  <div class="text-cream/75 mt-0.5">Add any $4 vinyl sticker to your morning cup order.</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="mt-10 pt-5 border-t-2 border-cream/15 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-cream/80 font-bold">
+            <span>♥ PLANT-BASED MILKS ALWAYS AVAILABLE</span>
+            <span class="text-hotPink">WALK-UP WINDOW ONLY • NOB HILL, ALBUQUERQUE</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: SELFIE MIRROR & OFFICIAL STICKER BOOTH ==================== -->
+    <section id="mirror" class="relative z-10 py-20 lg:py-28 bg-[#130a0c] border-t-4 border-black overflow-hidden">
+      <div class="absolute inset-0 halftone-bg opacity-25 pointer-events-none" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
+
+        <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-cherryRed border-2 border-black shadow-[3px_3px_0px_#000] font-mono text-xs tracking-widest uppercase text-cream">
+            <span>♥ INTERACTIVE STICKER BOOTH ♥</span>
+          </div>
+          <h2 class="section-title text-4xl sm:text-5xl lg:text-6xl">
+            The Nob Hill Selfie Mirror
+          </h2>
+          <p class="text-base sm:text-lg text-cream/85 font-rounded">
+            “Check your reflection, stamp our <strong class="text-hotPink">official Loverboy stickers</strong>, tag <strong class="text-cream">@loverboycoffee</strong>, and spread the love.”
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          <!-- Left Column: Backstage Pop-Art Mirror with Marquee Bulbs & Tattoo Flash -->
+
+          <!-- Left: Interactive Mirror Booth -->
           <div class="lg:col-span-7">
-            
-            <div class="mirror-container relative mx-auto max-w-lg rounded-[2.5rem] border-4 border-black bg-[#080505] p-6 hard-shadow-pop-pink">
-              
-              <!-- Die-Cut Tattoo Flash Stickers Decorating Mirror Frame Corners -->
-              <img src="assets/brand/tattoo-sacred-heart.svg" alt="Sacred Heart" class="absolute -top-6 -left-6 w-18 h-18 die-cut-sticker z-40 pointer-events-none">
-              <img src="assets/brand/heart-sunglasses.svg" alt="Heart Sunglasses" class="absolute -top-4 -right-4 w-18 h-11 die-cut-sticker-tilt-right z-40 pointer-events-none">
-              <img src="assets/brand/stamp-wax-seal.svg" alt="Wax Seal" class="absolute -bottom-5 -left-4 w-14 h-14 stamp-wax-seal z-40 pointer-events-none">
-              <img src="assets/brand/tattoo-rose-dagger.svg" alt="Tattoo Rose" class="absolute -bottom-6 -right-6 w-20 h-20 die-cut-sticker z-40 pointer-events-none">
+            <div class="relative mx-auto max-w-lg rounded-[2.5rem] border-4 border-black bg-[#090506] p-5 sm:p-6 hard-card-pink">
 
-              <!-- Lipstick Messages on Mirror Top & Bottom -->
-              <div class="absolute top-8 left-8 right-8 z-30 flex justify-between items-center pointer-events-none">
-                <span class="font-display text-hotPink text-sm sm:text-base tracking-wider drop-shadow-[0_0_8px_#FF4081] transform -rotate-3">
-                  YOU LOOK SO GOOD, LOVERBOY! ♥
-                </span>
-                <span class="text-xs font-mono bg-black px-2.5 py-1 rounded-full text-cream border-2 border-black">
-                  NOB HILL, ABQ
-                </span>
-              </div>
+              <!-- Official Artwork Stickers Pinned on Mirror Corners -->
+              <img src="assets/brand/art-lips.png" alt="" aria-hidden="true" loading="lazy" class="absolute -top-8 -left-6 w-20 sm:w-24 h-auto -rotate-12 z-40 pointer-events-none drop-shadow-[0_8px_12px_rgba(0,0,0,0.85)]">
+              <img src="assets/brand/art-cupid.png" alt="" aria-hidden="true" loading="lazy" class="absolute -top-8 -right-6 w-20 sm:w-24 h-auto rotate-12 z-40 pointer-events-none drop-shadow-[0_8px_12px_rgba(0,0,0,0.85)]">
+              <img src="assets/brand/art-heart.png" alt="" aria-hidden="true" loading="lazy" class="hidden sm:block absolute -bottom-7 -left-6 w-20 h-auto -rotate-6 z-40 pointer-events-none drop-shadow-[0_8px_12px_rgba(0,0,0,0.85)]">
+              <img src="assets/brand/art-skull.png" alt="" aria-hidden="true" loading="lazy" class="hidden sm:block absolute -bottom-7 -right-6 w-20 h-auto rotate-6 z-40 pointer-events-none drop-shadow-[0_8px_12px_rgba(0,0,0,0.85)]">
 
-              <!-- Mirror Surface (Live WebCam or Default Graphic) -->
-              <div class="relative aspect-[3/4] rounded-[2rem] overflow-hidden bg-gradient-to-b from-[#1a1113] via-[#0d0708] to-[#140a0c] border-2 border-black flex flex-col items-center justify-center text-center p-6 shadow-inner">
-                
-                <!-- Live WebCam Video Feed Element -->
+              <!-- Mirror Glass Surface -->
+              <div id="mirrorSurface" class="relative aspect-[3/4] rounded-[2rem] overflow-hidden bg-gradient-to-b from-[#1e1115] via-[#0e0809] to-[#170b0e] border-2 border-cream/20 flex flex-col items-center justify-center text-center p-6 shadow-inner">
+
+                <!-- Top Lipstick Header -->
+                <div class="absolute top-5 left-5 right-5 z-30 flex justify-between items-center pointer-events-none">
+                  <span class="font-display text-hotPink text-sm sm:text-base tracking-wide drop-shadow-[0_0_10px_#FF2E88] -rotate-2">
+                    LOOKIN’ GOOD, LOVERBOY ♥
+                  </span>
+                  <span class="text-[10px] font-mono bg-black/80 px-2.5 py-1 rounded-full text-cream border border-cream/20">
+                    NOB HILL, ABQ
+                  </span>
+                </div>
+
+                <!-- Live Camera Video -->
                 <video id="mirrorVideo" autoplay playsinline muted class="hidden absolute inset-0 w-full h-full object-cover transform -scale-x-100"></video>
-                
-                <!-- Canvas for Capturing the Polaroid Snapshot -->
+
+                <!-- Offscreen Polaroid Canvas -->
                 <canvas id="snapshotCanvas" class="hidden"></canvas>
 
-                <!-- Default Mirror Graphic / Heart Illustration -->
-                <div id="mirrorDefaultView" class="space-y-4 max-w-xs transition-opacity duration-300">
-                  <div class="w-28 h-28 mx-auto rounded-full border-4 border-black hard-shadow-sm overflow-hidden bg-black">
-                    <img src="assets/brand/graphic-heart.jpg" alt="Loverboy Heart with Coffee Sprouts" class="w-full h-full object-cover">
-                  </div>
-                  <h3 class="font-display text-xl text-cream">
-                    READY FOR YOUR CLOSE-UP?
+                <!-- Default Mirror View -->
+                <div id="mirrorDefaultView" class="space-y-4 max-w-xs z-10">
+                  <img src="assets/brand/art-heart.png" alt="Loverboy Pierced Heart" loading="lazy" class="w-36 h-auto mx-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]">
+                  <h3 class="font-display text-2xl text-cream">
+                    Ready for your close-up?
                   </h3>
-                  <p class="text-xs text-cream/80 font-rounded font-medium leading-relaxed">
-                    Activate the live mirror camera to snap your Loverboy Polaroid, add retro tattoo stickers, and share it on Instagram.
+                  <p class="text-xs text-cream/75 font-rounded leading-relaxed">
+                    Turn on your camera (or test on the mirror), stamp our 6 official Loverboy PNG stickers, drag them anywhere, and download your Polaroid.
                   </p>
                 </div>
 
-                <!-- Interactive Stickers Layer -->
-                <div id="stickersLayer" class="absolute inset-0 pointer-events-none z-20"></div>
+                <!-- Interactive Draggable Stickers Layer -->
+                <div id="stickersLayer" class="absolute inset-0 z-20 overflow-hidden pointer-events-none"></div>
 
-                <!-- Bottom Lipstick Tag on Mirror -->
-                <div class="absolute bottom-6 left-6 right-6 z-30 flex justify-between items-center pointer-events-none">
-                  <span class="font-mono text-xs text-cream/70 font-bold">@LOVERBOYCOFFEE</span>
-                  <span class="font-display text-hotPink text-xs drop-shadow-[0_0_6px_#FF4081]">
+                <!-- Bottom Lipstick Tag -->
+                <div class="absolute bottom-5 left-5 right-5 z-30 flex justify-between items-center pointer-events-none">
+                  <span class="font-mono text-[11px] text-cream/80 font-bold">@LOVERBOYCOFFEE</span>
+                  <span class="font-display text-hotPink text-xs drop-shadow-[0_0_6px_#FF2E88]">
                     SPREAD THE LOVE 💋
                   </span>
                 </div>
 
               </div>
 
-              <!-- Interactive Controls for the Mirror -->
-              <div class="mt-6 space-y-4">
-                
+              <!-- Controls -->
+              <div class="mt-5 space-y-4">
                 <div class="flex flex-wrap items-center justify-center gap-3">
-                  <!-- Camera Toggle Button -->
                   <button id="toggleCameraBtn" type="button" class="btn-pop-cherry px-5 py-2.5 rounded-full text-xs tracking-wider cursor-pointer">
-                    <span>TURN ON MIRROR CAMERA 📷</span>
+                    TURN ON MIRROR CAMERA 📷
                   </button>
-
-                  <!-- Snap Polaroid Button -->
                   <button id="snapPolaroidBtn" type="button" class="btn-pop-pink px-5 py-2.5 rounded-full text-xs tracking-wider cursor-pointer">
-                    <span>SNAP POLAROID 📸</span>
+                    SNAP POLAROID 📸
                   </button>
                 </div>
 
-                <!-- Tattoo Flash Sticker Bar -->
-                <div class="flex items-center justify-center gap-2 pt-2 border-t-2 border-black">
-                  <span class="text-[11px] font-mono text-cream/70 mr-1 font-bold">STICKERS:</span>
-                  <button type="button" class="sticker-btn p-2 rounded-xl bg-black border-2 border-black hover:border-hotPink text-base cursor-pointer hard-shadow-sm" data-sticker="💋" title="Add Kisses">💋</button>
-                  <button type="button" class="sticker-btn p-2 rounded-xl bg-black border-2 border-black hover:border-hotPink text-base cursor-pointer hard-shadow-sm" data-sticker="☕" title="Add Coffee">☕</button>
-                  <button type="button" class="sticker-btn p-2 rounded-xl bg-black border-2 border-black hover:border-hotPink text-base cursor-pointer hard-shadow-sm" data-sticker="🌹" title="Add Rose">🌹</button>
-                  <button type="button" class="sticker-btn p-2 rounded-xl bg-black border-2 border-black hover:border-hotPink text-base cursor-pointer hard-shadow-sm" data-sticker="💖" title="Add Sacred Heart">💖</button>
-                  <button type="button" class="sticker-btn p-2 rounded-xl bg-black border-2 border-black hover:border-hotPink text-base cursor-pointer hard-shadow-sm" data-sticker="🕊️" title="Add Swallow">🕊️</button>
-                  <button type="button" class="sticker-btn p-2 rounded-xl bg-black border-2 border-black hover:border-hotPink text-base cursor-pointer hard-shadow-sm" data-sticker="🗡️" title="Add Portafilter Dagger">🗡️</button>
-                  <button type="button" class="sticker-btn p-2 rounded-xl bg-black border-2 border-black hover:border-hotPink text-base cursor-pointer hard-shadow-sm" data-sticker="🕶️" title="Heart Glasses">🕶️</button>
-                  <button id="clearStickersBtn" type="button" class="text-[11px] font-mono text-cream/70 hover:text-hotPink ml-2 cursor-pointer underline font-bold">Clear</button>
+                <!-- Official 6-Art Sticker Tray -->
+                <div class="pt-3 border-t border-cream/15">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-[10px] font-mono text-cream/65 font-bold uppercase tracking-wider">STAMP OFFICIAL STICKERS (DRAG TO MOVE, DOUBLE-CLICK TO REMOVE):</span>
+                    <button id="clearStickersBtn" type="button" class="text-[11px] font-mono text-hotPink hover:text-white cursor-pointer underline font-bold">Clear</button>
+                  </div>
+                  <div class="grid grid-cols-6 gap-2">
+                    <button type="button" class="sticker-btn p-1.5 rounded-xl bg-black/80 border-2 border-cream/15 hover:border-hotPink cursor-pointer transition-all hover:scale-105 aspect-square flex items-center justify-center" data-art-src="assets/brand/art-lips.png" data-art-name="Bite The Rose" title="Stamp Bite The Rose">
+                      <img src="assets/brand/art-lips.png" alt="Bite The Rose" class="w-full h-full object-contain">
+                    </button>
+                    <button type="button" class="sticker-btn p-1.5 rounded-xl bg-black/80 border-2 border-cream/15 hover:border-hotPink cursor-pointer transition-all hover:scale-105 aspect-square flex items-center justify-center" data-art-src="assets/brand/art-cheers.png" data-art-name="Tattooed Cheers" title="Stamp Tattooed Cheers">
+                      <img src="assets/brand/art-cheers.png" alt="Tattooed Cheers" class="w-full h-full object-contain">
+                    </button>
+                    <button type="button" class="sticker-btn p-1.5 rounded-xl bg-black/80 border-2 border-cream/15 hover:border-hotPink cursor-pointer transition-all hover:scale-105 aspect-square flex items-center justify-center" data-art-src="assets/brand/art-heart.png" data-art-name="Pierced Heart" title="Stamp Pierced Heart">
+                      <img src="assets/brand/art-heart.png" alt="Pierced Heart" class="w-full h-full object-contain">
+                    </button>
+                    <button type="button" class="sticker-btn p-1.5 rounded-xl bg-black/80 border-2 border-cream/15 hover:border-hotPink cursor-pointer transition-all hover:scale-105 aspect-square flex items-center justify-center" data-art-src="assets/brand/art-cupid.png" data-art-name="Cool Cupid" title="Stamp Cool Cupid">
+                      <img src="assets/brand/art-cupid.png" alt="Cool Cupid" class="w-full h-full object-contain">
+                    </button>
+                    <button type="button" class="sticker-btn p-1.5 rounded-xl bg-black/80 border-2 border-cream/15 hover:border-hotPink cursor-pointer transition-all hover:scale-105 aspect-square flex items-center justify-center" data-art-src="assets/brand/art-skull.png" data-art-name="Caffeinated Till Death" title="Stamp Caffeinated Till Death">
+                      <img src="assets/brand/art-skull.png" alt="Caffeinated Till Death" class="w-full h-full object-contain">
+                    </button>
+                    <button type="button" class="sticker-btn p-1.5 rounded-xl bg-black/80 border-2 border-cream/15 hover:border-hotPink cursor-pointer transition-all hover:scale-105 aspect-square flex items-center justify-center" data-art-src="assets/brand/art-logo.png" data-art-name="Loverboy Seal" title="Stamp Official Seal">
+                      <img src="assets/brand/art-logo.png" alt="Official Seal" class="w-full h-full object-contain">
+                    </button>
+                  </div>
                 </div>
 
                 <!-- Feedback Toast -->
                 <div id="mirrorFeedback" class="hidden text-center text-xs font-mono text-emerald-400 font-bold"></div>
-
               </div>
 
             </div>
-
           </div>
 
-          <!-- Right Column: Community Polaroid Feed with Bold Ink Frames -->
+          <!-- Right: Community Polaroid Wall -->
           <div class="lg:col-span-5 space-y-6">
-            
             <div class="space-y-3">
-              <span class="text-xs font-mono text-hotPink tracking-widest uppercase font-bold block">// COMMUNITY SOCIAL FEED</span>
-              <h3 class="bubble-puff-title text-3xl sm:text-4xl text-cream">
-                SEEN AT THE WINDOW.
+              <span class="text-xs font-mono text-hotPink tracking-widest uppercase font-bold block">// SEEN AT THE WINDOW</span>
+              <h3 class="section-title text-3xl sm:text-4xl">
+                Nob Hill Street Culture.
               </h3>
-              <p class="text-sm text-cream/90 font-rounded font-medium leading-relaxed">
-                Whether you're grabbing a double shot before work or hanging out with friends on Saturday morning, the mirror captures the spirit of Nob Hill.
+              <p class="text-sm sm:text-base text-cream/80 font-rounded leading-relaxed">
+                Morning espresso runs, vinyl stickers slapped on Hydro Flasks, and golden-hour Polaroids right outside our Central Ave walk-up window.
               </p>
             </div>
 
-            <!-- Polaroid Grid / Community Moments -->
-            <div class="grid grid-cols-2 gap-4 pt-2">
-              
-              <!-- Polaroid 1: Master Emblem -->
-              <div class="polaroid-card p-3 bg-white text-black rounded-lg transform -rotate-2">
-                <div class="aspect-square bg-[#0a0507] rounded overflow-hidden mb-2 relative border-2 border-black">
-                  <img src="assets/brand/loverboy-master-emblem.jpg" alt="Loverboy Master Emblem" class="w-full h-full object-cover">
+            <div class="grid grid-cols-2 gap-4 pt-1">
+              <!-- Polaroid 1 -->
+              <div class="polaroid-card p-3 bg-cream text-black rounded-lg -rotate-2">
+                <div class="aspect-square bg-[#12080a] rounded overflow-hidden mb-2 border-2 border-black p-3 flex items-center justify-center">
+                  <img src="assets/brand/art-cheers.png" alt="Tattooed Cheers" loading="lazy" class="w-full h-full object-contain">
                 </div>
-                <div class="font-mono text-[10px] text-zinc-900 text-center font-bold">
-                  "First stop in Nob Hill 🌹"
-                </div>
-                <div class="text-[9px] font-mono text-zinc-600 text-center font-bold">
-                  @maya_abq
-                </div>
+                <div class="font-mono text-[10px] text-zinc-900 text-center font-bold">"Double shots w/ the crew ⚡"</div>
+                <div class="text-[9px] font-mono text-zinc-600 text-center font-bold">@maya_abq</div>
               </div>
 
-              <!-- Polaroid 2: Neighborhood Roasts Latte Cup -->
-              <div class="polaroid-card p-3 bg-white text-black rounded-lg transform rotate-3">
-                <div class="aspect-square bg-[#0a0507] rounded overflow-hidden mb-2 relative border-2 border-black">
-                  <img src="assets/brand/graphic-cup.jpg" alt="Neighborhood Roasts Latte Cup" class="w-full h-full object-cover">
+              <!-- Polaroid 2 -->
+              <div class="polaroid-card p-3 bg-cream text-black rounded-lg rotate-3">
+                <div class="aspect-square bg-[#12080a] rounded overflow-hidden mb-2 border-2 border-black">
+                  <img src="assets/brand/window-storefront.jpg" alt="Nob Hill Walk-up Window" loading="lazy" class="w-full h-full object-cover">
                 </div>
-                <div class="font-mono text-[10px] text-zinc-900 text-center font-bold">
-                  "Strawberry Latte heaven 🍓"
-                </div>
-                <div class="text-[9px] font-mono text-zinc-600 text-center font-bold">
-                  @jordan_rides
-                </div>
+                <div class="font-mono text-[10px] text-zinc-900 text-center font-bold">"Dusk pours on Route 66 🌹"</div>
+                <div class="text-[9px] font-mono text-zinc-600 text-center font-bold">@jordan_rides</div>
               </div>
 
-              <!-- Polaroid 3: Cupid's Brew Mischief -->
-              <div class="polaroid-card p-3 bg-white text-black rounded-lg transform rotate-1">
-                <div class="aspect-square bg-[#0a0507] rounded overflow-hidden mb-2 relative border-2 border-black">
-                  <img src="assets/brand/graphic-cupid.jpg" alt="Cupid's Brew Mascot" class="w-full h-full object-cover">
+              <!-- Polaroid 3 -->
+              <div class="polaroid-card p-3 bg-cream text-black rounded-lg rotate-1">
+                <div class="aspect-square bg-[#12080a] rounded overflow-hidden mb-2 border-2 border-black p-3 flex items-center justify-center">
+                  <img src="assets/brand/art-skull.png" alt="Caffeinated Till Death" loading="lazy" class="w-full h-full object-contain">
                 </div>
-                <div class="font-mono text-[10px] text-zinc-900 text-center font-bold">
-                  "Cupid's Brew never lies 💋"
-                </div>
-                <div class="text-[9px] font-mono text-zinc-600 text-center font-bold">
-                  @sofia_nm
-                </div>
+                <div class="font-mono text-[10px] text-zinc-900 text-center font-bold">"Caffeinated till death 💀♥"</div>
+                <div class="text-[9px] font-mono text-zinc-600 text-center font-bold">@sofia_nm</div>
               </div>
 
-              <!-- Polaroid 4: Sacred Heart Coffee Sprouts -->
-              <div class="polaroid-card p-3 bg-white text-black rounded-lg transform -rotate-3">
-                <div class="aspect-square bg-[#0a0507] rounded overflow-hidden mb-2 relative border-2 border-black">
-                  <img src="assets/brand/graphic-heart.jpg" alt="Loverboy Sacred Heart" class="w-full h-full object-cover">
+              <!-- Polaroid 4 -->
+              <div class="polaroid-card p-3 bg-cream text-black rounded-lg -rotate-3">
+                <div class="aspect-square bg-[#12080a] rounded overflow-hidden mb-2 border-2 border-black p-3 flex items-center justify-center">
+                  <img src="assets/brand/art-cupid.png" alt="Cool Cupid" loading="lazy" class="w-full h-full object-contain">
                 </div>
-                <div class="font-mono text-[10px] text-zinc-900 text-center font-bold">
-                  "Spread the love, ABQ ♥"
-                </div>
-                <div class="text-[9px] font-mono text-zinc-600 text-center font-bold">
-                  @nobhillvibes
-                </div>
+                <div class="font-mono text-[10px] text-zinc-900 text-center font-bold">"Grabbed the full 6-pack!"</div>
+                <div class="text-[9px] font-mono text-zinc-600 text-center font-bold">@nobhillvibes</div>
               </div>
-
             </div>
 
-            <!-- Instagram CTA -->
-            <div class="pt-4 flex items-center gap-4">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-xs font-display tracking-wider text-hotPink hover:text-white transition-colors underline decoration-hotPink flex items-center gap-1.5 font-bold">
-                <span>TAG US ON INSTAGRAM @LOVERBOYCOFFEE</span>
+            <div class="pt-2">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-wider text-hotPink hover:text-white transition-colors underline decoration-hotPink">
+                <span>TAG @LOVERBOYCOFFEE TO BE FEATURED</span>
                 <span>↗</span>
               </a>
             </div>
-
           </div>
 
         </div>
@@ -479,407 +771,237 @@
       </div>
     </section>
 
-    <!-- ==================== COMPONENT 3: THE WINDOW MENU ==================== -->
-    <section id="menu" class="relative z-10 py-24 bg-[#0a0607] overflow-hidden">
-      
-      <!-- Subtle Layered Coffee Ring Stains & Halftone Background -->
-      <div class="absolute inset-0 bg-benday-dark opacity-10 pointer-events-none" aria-hidden="true"></div>
-      <img src="assets/brand/stamp-coffee-ring.svg" alt="Coffee Ring" class="absolute -right-24 top-1/4 w-[420px] h-[420px] opacity-15 blend-screen pointer-events-none" aria-hidden="true">
-      <img src="assets/brand/stamp-coffee-ring.svg" alt="Coffee Ring" class="absolute -left-20 bottom-10 w-80 h-80 opacity-15 blend-screen pointer-events-none" aria-hidden="true">
-
-      <div class="max-w-7xl mx-auto px-6 relative z-10">
-        
-        <!-- Section Header with Ben-Day Badge -->
-        <div class="text-center max-w-3xl mx-auto mb-16">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy border-2 border-black text-cream font-mono text-xs tracking-widest uppercase mb-4 hard-shadow-sm">
-            <span>GRAB &amp; GO CLASSICS</span>
-          </div>
-          <h2 class="bubble-puff-title text-4xl sm:text-5xl lg:text-6xl text-cream mb-4">
-            THE WINDOW MENU
-          </h2>
-          <p class="text-base text-cream/90 font-rounded font-medium max-w-xl mx-auto">
-            Vintage diner recipes crafted with modern specialty coffee standards. Pulled on a calibrated Synesso machine.
-          </p>
-        </div>
-
-        <!-- Menu Board Container: 70s Silkscreen Chalkboard Style with 4px Ink Border & Hard Shadow -->
-        <div class="menu-board-frame relative rounded-[2.5rem] bg-[#220c11] p-6 sm:p-10">
-          
-          <!-- Decorative Motifs pinned to Menu Board Corners -->
-          <img src="assets/brand/stamp-wax-seal.svg" alt="Loverboy Wax Seal" class="absolute -top-6 -left-6 w-16 h-16 stamp-wax-seal z-30 hidden sm:block">
-          <img src="assets/brand/tattoo-swallow-letter.svg" alt="Swallow" class="absolute -bottom-8 -right-6 w-32 h-28 die-cut-sticker-tilt-right z-30 hidden lg:block opacity-95">
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-
-            <!-- Category 1: ESPRESSO BAR -->
-            <div class="menu-category-column space-y-6">
-              
-              <div class="border-b-3 border-black pb-3 flex items-center justify-between">
-                <h3 class="font-rounded font-bold text-2xl text-cream tracking-wide">
-                  ESPRESSO BAR
-                </h3>
-                <span class="text-xs font-mono font-bold text-hotPink bg-black px-2 py-0.5 rounded border border-black">HOT / ICED</span>
-              </div>
-
-              <!-- Item 1.1 -->
-              <div class="menu-item group cursor-pointer" onclick="openMenuDetail('Double Shot', '$3.75', 'Single origin seasonal espresso pulled short with dense crema and notes of deep cacao, brown sugar, and dried cherry.', 'Zero Sugar • Dairy-Free • High Caffeine')">
-                <div class="flex justify-between items-baseline gap-2">
-                  <h4 class="font-rounded font-semibold text-lg text-cream group-hover:text-hotPink transition-colors">Double Shot</h4>
-                  <span class="menu-dots flex-grow border-b-2 border-dotted border-cream/30 mx-2"></span>
-                  <span class="font-mono font-bold text-gold text-base">$3.75</span>
-                </div>
-                <p class="text-xs font-rounded font-normal text-cream/70 mt-1">Single origin seasonal roast with rich cocoa &amp; candied pecan notes.</p>
-              </div>
-
-              <!-- Item 1.2 -->
-              <div class="menu-item group cursor-pointer" onclick="openMenuDetail('Americano', '$4.25', 'Double espresso shot lengthened with pure hot mountain water or poured over craft ice cubes.', 'Crisp & Refreshing • Zero Sugar • 12oz')">
-                <div class="flex justify-between items-baseline gap-2">
-                  <h4 class="font-rounded font-semibold text-lg text-cream group-hover:text-hotPink transition-colors">Americano</h4>
-                  <span class="menu-dots flex-grow border-b-2 border-dotted border-cream/30 mx-2"></span>
-                  <span class="font-mono font-bold text-gold text-base">$4.25</span>
-                </div>
-                <p class="text-xs font-rounded font-normal text-cream/70 mt-1">Clean, long black coffee with deep aroma and sparkling clarity.</p>
-              </div>
-
-              <!-- Item 1.3 -->
-              <div class="menu-item group cursor-pointer" onclick="openMenuDetail('Cortado', '$4.75', 'Equal parts rich double espresso and velvety textured whole or oat milk served in a 4oz glass.', 'Perfect 1:1 Ratio • 4oz • Velvety')">
-                <div class="flex justify-between items-baseline gap-2">
-                  <h4 class="font-rounded font-semibold text-lg text-cream group-hover:text-hotPink transition-colors">Cortado</h4>
-                  <span class="menu-dots flex-grow border-b-2 border-dotted border-cream/30 mx-2"></span>
-                  <span class="font-mono font-bold text-gold text-base">$4.75</span>
-                </div>
-                <p class="text-xs font-rounded font-normal text-cream/70 mt-1">Equal parts double espresso &amp; silky micro-foamed milk (4oz).</p>
-              </div>
-
-              <!-- Item 1.4 -->
-              <div class="menu-item group cursor-pointer" onclick="openMenuDetail('Vanilla Bean Latte', '$6.00', 'Double shot of espresso, house-scraped real Madagascar vanilla bean syrup, and steamed organic milk.', 'Real Vanilla Beans • Best-Seller • 12oz / 16oz')">
-                <div class="flex justify-between items-baseline gap-2">
-                  <h4 class="font-rounded font-semibold text-lg text-cream group-hover:text-hotPink transition-colors">Vanilla Bean Latte</h4>
-                  <span class="menu-dots flex-grow border-b-2 border-dotted border-cream/30 mx-2"></span>
-                  <span class="font-mono font-bold text-gold text-base">$6.00</span>
-                </div>
-                <p class="text-xs font-rounded font-normal text-cream/70 mt-1">Real scraped Madagascar vanilla bean syrup &amp; espresso.</p>
-              </div>
-
-              <!-- Item 1.5 -->
-              <div class="menu-item group cursor-pointer" onclick="openMenuDetail('Dark Mocha', '$6.25', 'Valrhona 70% dark chocolate melted directly into double espresso, topped with textured milk and dark cocoa nibs.', 'Valrhona Dark Chocolate • Rich & Velvety • 12oz / 16oz')">
-                <div class="flex justify-between items-baseline gap-2">
-                  <h4 class="font-rounded font-semibold text-lg text-cream group-hover:text-hotPink transition-colors">Dark Mocha</h4>
-                  <span class="menu-dots flex-grow border-b-2 border-dotted border-cream/30 mx-2"></span>
-                  <span class="font-mono font-bold text-gold text-base">$6.25</span>
-                </div>
-                <p class="text-xs font-rounded font-normal text-cream/70 mt-1">Valrhona dark chocolate melted into double espresso.</p>
-              </div>
-
-            </div>
-
-            <!-- Category 2: COLD FAVORITES -->
-            <div class="menu-category-column space-y-6">
-              
-              <div class="border-b-3 border-black pb-3 flex items-center justify-between">
-                <h3 class="font-rounded font-bold text-2xl text-cream tracking-wide">
-                  COLD FAVORITES
-                </h3>
-                <span class="text-xs font-mono font-bold text-hotPink bg-black px-2 py-0.5 rounded border border-black">ON CRAFT ICE</span>
-              </div>
-
-              <!-- Pop-Art Signature Item: Strawberry Cream Iced Latte with Graphic Artwork -->
-              <div class="menu-item group cursor-pointer p-4 rounded-2xl bg-[#360910] border-3 border-black hard-shadow-pop-pink relative overflow-hidden" onclick="openMenuDetail('Strawberry Cream Iced Latte', '$6.75', 'Our undisputed signature drink: house-simmered organic strawberry compote layered over craft ice, cold organic whole or oat milk, freshly pulled espresso float, and whipped sweet cold cream.', '★ LOVERBOY SIGNATURE DRINK • Must Try')">
-                <div class="flex gap-4 items-center">
-                  <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 border-black hard-shadow-sm flex-shrink-0 bg-black">
-                    <img src="assets/brand/graphic-cup.jpg" alt="Strawberry Cream Iced Latte" class="w-full h-full object-cover">
-                  </div>
-                  <div class="flex-grow">
-                    <div class="flex items-center gap-2 mb-1">
-                      <span class="px-2 py-0.5 rounded-full bg-hotPink text-white font-mono font-bold text-[9px] tracking-widest border border-black">
-                        ★ SIGNATURE
-                      </span>
-                      <img src="assets/brand/kiss-mark.svg" alt="Kiss" class="w-5 h-4 inline-block opacity-90">
-                    </div>
-                    <div class="flex justify-between items-baseline gap-2">
-                      <h4 class="font-rounded font-bold text-base sm:text-lg text-white group-hover:text-hotPink transition-colors">Strawberry Iced Latte</h4>
-                      <span class="font-mono font-bold text-gold text-base">$6.75</span>
-                    </div>
-                    <p class="text-xs font-rounded font-medium text-cream/90 mt-1 line-clamp-2">House strawberry compote, sweet cold foam &amp; double espresso float.</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Item 2.2 -->
-              <div class="menu-item group cursor-pointer" onclick="openMenuDetail('Flash Cold Brew', '$5.50', 'Steeped for 18 hours using a dual-stage filtration method. Impossibly smooth, zero bitterness, packed with natural sweetness.', '18-Hour Slow Steep • Smooth • Zero Acid Bite')">
-                <div class="flex justify-between items-baseline gap-2">
-                  <h4 class="font-rounded font-semibold text-lg text-cream group-hover:text-hotPink transition-colors">Flash Cold Brew</h4>
-                  <span class="menu-dots flex-grow border-b-2 border-dotted border-cream/30 mx-2"></span>
-                  <span class="font-mono font-bold text-gold text-base">$5.50</span>
-                </div>
-                <p class="text-xs font-rounded font-normal text-cream/70 mt-1">18-hour slow steep over ice. Ultra-smooth, zero bitterness.</p>
-              </div>
-
-              <!-- Item 2.3 -->
-              <div class="menu-item group cursor-pointer" onclick="openMenuDetail('Espresso Tonic', '$6.25', 'Chilled Fever-Tree premium tonic water, double espresso shot float, and expressed fresh citrus peel.', 'Sparkling Citrus • Refreshing Afternoon Pick-Me-Up')">
-                <div class="flex justify-between items-baseline gap-2">
-                  <h4 class="font-rounded font-semibold text-lg text-cream group-hover:text-hotPink transition-colors">Espresso Tonic</h4>
-                  <span class="menu-dots flex-grow border-b-2 border-dotted border-cream/30 mx-2"></span>
-                  <span class="font-mono font-bold text-gold text-base">$6.25</span>
-                </div>
-                <p class="text-xs font-rounded font-normal text-cream/70 mt-1">Fever-Tree tonic, double espresso float &amp; candied orange peel.</p>
-              </div>
-
-              <!-- Customizations Bar with Bold Ink Box -->
-              <div class="p-3.5 rounded-xl bg-black border-2 border-black text-xs font-mono space-y-1 hard-shadow-sm">
-                <div class="text-hotPink font-bold">CUSTOMIZE YOUR CUP:</div>
-                <div class="text-cream/80 flex justify-between"><span>Oat Milk / Almond Milk</span> <span class="font-bold text-gold">+$0.85</span></div>
-                <div class="text-cream/80 flex justify-between"><span>Extra Espresso Shot</span> <span class="font-bold text-gold">+$1.25</span></div>
-                <div class="text-cream/80 flex justify-between"><span>Sweet Strawberry Cold Foam</span> <span class="font-bold text-gold">+$1.50</span></div>
-              </div>
-
-            </div>
-
-            <!-- Category 3: BITES & BAKERY -->
-            <div class="menu-category-column space-y-6">
-              
-              <div class="border-b-3 border-black pb-3 flex items-center justify-between">
-                <h3 class="font-rounded font-bold text-2xl text-cream tracking-wide">
-                  BITES &amp; BAKERY
-                </h3>
-                <span class="text-xs font-mono font-bold text-hotPink bg-black px-2 py-0.5 rounded border border-black">SERVED WARM</span>
-              </div>
-
-              <!-- Item 3.1: NM Green Chile Breakfast Burrito -->
-              <div class="menu-item group cursor-pointer p-3.5 rounded-xl bg-black border-2 border-black hover:border-hotPink transition-colors hard-shadow-sm" onclick="openMenuDetail('NM Green Chile Breakfast Burritos', '$8.50', 'Made fresh daily in Albuquerque. Fluffy scrambled eggs, crispy papitas, melted sharp cheddar cheese, and authentic flame-roasted Hatch green chile wrapped in a toasted flour tortilla.', 'Local Albuquerque Staple • Hatch Green Chile • Wrapped Warm')">
-                <div class="flex items-center gap-1.5 mb-1">
-                  <span class="text-xs">🌶️</span>
-                  <span class="text-[10px] font-mono text-emerald-400 font-bold uppercase">ABQ FAVORITE</span>
-                </div>
-                <div class="flex justify-between items-baseline gap-2">
-                  <h4 class="font-rounded font-bold text-lg text-cream group-hover:text-hotPink transition-colors">Green Chile Burrito</h4>
-                  <span class="menu-dots flex-grow border-b-2 border-dotted border-cream/30 mx-2"></span>
-                  <span class="font-mono font-bold text-gold text-base">$8.50</span>
-                </div>
-                <p class="text-xs font-rounded font-normal text-cream/70 mt-1">Hatch green chile, egg, crispy papitas, cheddar &amp; house salsa.</p>
-              </div>
-
-              <!-- Item 3.2 -->
-              <div class="menu-item group cursor-pointer" onclick="openMenuDetail('Daily Pastries', '$4.50', 'Baked every morning: flaky butter croissants, cardamom morning buns, and chocolate-hazelnut babka slices.', 'Fresh Every Morning • Sourced Locally')">
-                <div class="flex justify-between items-baseline gap-2">
-                  <h4 class="font-rounded font-semibold text-lg text-cream group-hover:text-hotPink transition-colors">Daily Pastries</h4>
-                  <span class="menu-dots flex-grow border-b-2 border-dotted border-cream/30 mx-2"></span>
-                  <span class="font-mono font-bold text-gold text-base">$4.50</span>
-                </div>
-                <p class="text-xs font-rounded font-normal text-cream/70 mt-1">Flaky butter croissants, sourdough cookies &amp; seasonal scones.</p>
-              </div>
-
-              <!-- Item 3.3 -->
-              <div class="menu-item group cursor-pointer" onclick="openMenuDetail('Cherry Almond Scone', '$4.75', 'Tender cream scone studded with tart dried cherries and topped with a toasted almond glaze.', 'Sweet & Tart • Perfect with Americano')">
-                <div class="flex justify-between items-baseline gap-2">
-                  <h4 class="font-rounded font-semibold text-lg text-cream group-hover:text-hotPink transition-colors">Cherry Almond Scone</h4>
-                  <span class="menu-dots flex-grow border-b-2 border-dotted border-cream/30 mx-2"></span>
-                  <span class="font-mono font-bold text-gold text-base">$4.75</span>
-                </div>
-                <p class="text-xs font-rounded font-normal text-cream/70 mt-1">Tart red cherries, almond glaze &amp; golden crust.</p>
-              </div>
-
-              <!-- Grab & Go Guarantee Note -->
-              <div class="p-4 rounded-xl border-2 border-black bg-black text-center font-mono text-[11px] text-cream/80 hard-shadow-sm">
-                <span class="text-hotPink font-bold block text-sm mb-1">⚡ 90-SECOND WINDOW GUARANTEE</span>
-                Fast, friendly walk-up service so you never miss a beat.
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- Bottom Menu Banner -->
-          <div class="mt-10 pt-6 border-t-3 border-black flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-cream/90 font-bold">
-            <div>
-              <span>♥ PLANT-BASED MILKS AVAILABLE (OAT &amp; ALMOND)</span>
-            </div>
-            <div>
-              <span class="text-hotPink">WALK-UP WINDOW ONLY • NO WAIT IN LINE</span>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==================== COMPONENT 4: VISIT US & LIVE HOURS (FOOTER) ==================== -->
+    <!-- ==================== SECTION 5: VISIT US & LIVE HOURS (FOOTER) ==================== -->
     <footer id="hours" class="relative z-10 pt-20 pb-12 bg-bgDark border-t-4 border-black overflow-hidden">
-      
-      <!-- Faint Background Stamp -->
-      <img src="assets/brand/tattoo-sacred-heart.svg" alt="Sacred Heart" class="absolute -right-10 -bottom-10 w-72 h-72 opacity-10 pointer-events-none" aria-hidden="true">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 relative z-10">
 
-      <div class="max-w-7xl mx-auto px-6 relative z-10">
-        
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b-2 border-black">
-          
-          <!-- Column 1: Live Hours & Tour Dates Format -->
-          <div class="lg:col-span-5 space-y-6">
-            
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cherryRed border-2 border-black text-cream font-mono text-xs tracking-wider hard-shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 border-b-2 border-cream/15">
+
+          <!-- Column 1: Live Albuquerque Hours -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cherryRed border-2 border-black shadow-[3px_3px_0px_#000] text-cream font-mono text-[11px] font-bold tracking-wider">
               <span>● NOB HILL OPERATING HOURS</span>
             </div>
 
-            <h3 class="bubble-puff-title text-3xl sm:text-4xl text-cream">
-              THE WINDOW IS OPEN.
+            <h3 class="section-title text-3xl sm:text-4xl">
+              Find The Window.
             </h3>
 
-            <!-- Schedule Card with Bold Ink Border & Perforated Ticket Edge -->
-            <div class="p-6 rounded-2xl bg-[#1c0d10] border-3 border-black hard-shadow-sm space-y-4 font-mono text-xs relative">
-              <img src="assets/brand/kiss-mark.svg" alt="Kiss" class="absolute top-4 right-4 w-10 h-7 opacity-85 die-cut-sticker-tilt-left">
-
-              <div class="flex justify-between items-center pb-3 border-b border-cream/20">
+            <div class="p-6 rounded-2xl bg-bgCard border-3 border-black hard-card space-y-4 font-mono text-xs">
+              <div class="flex justify-between items-center pb-3 border-b border-cream/15">
                 <span class="text-cream/80 font-bold">MONDAY — FRIDAY</span>
                 <span class="font-bold text-white">7:00 AM — 3:00 PM MST</span>
               </div>
-
-              <div class="flex justify-between items-center pb-3 border-b border-cream/20">
+              <div class="flex justify-between items-center pb-3 border-b border-cream/15">
                 <span class="text-cream/80 font-bold">SATURDAY — SUNDAY</span>
                 <span class="font-bold text-hotPink">7:30 AM — 4:00 PM MST</span>
               </div>
-
-              <div class="pt-2 flex items-center justify-between text-cream/70 text-[11px] font-bold">
-                <span>LOCAL TIME: <strong id="localClockDisplay" class="text-gold">12:00:00 MST</strong></span>
-                <span id="footerStatusBadge" class="text-emerald-400">● OPEN NOW</span>
+              <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-cream/70 text-[11px] font-bold">
+                <span>LOCAL ABQ TIME: <strong id="localClockDisplay" class="text-gold">--:--:-- MST</strong></span>
+                <span id="footerStatusBadge" class="text-emerald-400">● CHECKING...</span>
               </div>
-
             </div>
 
-            <!-- Direction Actions -->
-            <div class="flex flex-wrap gap-4">
+            <div class="flex flex-wrap gap-3 pt-1">
               <a href="https://maps.google.com/?q=Nob+Hill+Albuquerque+NM" target="_blank" rel="noopener noreferrer" class="btn-pop-cherry px-6 py-3 rounded-full text-xs tracking-wider">
-                OPEN IN GOOGLE MAPS ↗
+                GOOGLE MAPS ↗
               </a>
               <a href="https://maps.apple.com/?q=Nob+Hill+Albuquerque+NM" target="_blank" rel="noopener noreferrer" class="btn-pop-outline px-6 py-3 rounded-full text-xs tracking-wider">
                 APPLE MAPS ↗
               </a>
             </div>
-
           </div>
 
-          <!-- Column 2: Location Card with Vintage Airmail Love Letter Envelope -->
-          <div class="lg:col-span-4 space-y-6">
-            
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-burgundy border-2 border-black text-cream font-mono text-xs hard-shadow-sm">
-              <span>LOCATION &amp; NEIGHBORHOOD</span>
+          <!-- Column 2: Location Card + Window Jams Player -->
+          <div class="lg:col-span-4 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-burgundy border-2 border-black shadow-[3px_3px_0px_#000] text-cream font-mono text-[11px] font-bold">
+              <span>ROUTE 66 CORRIDOR</span>
             </div>
 
-            <!-- Love Letter Envelope Graphic Component -->
-            <div class="die-cut-sticker-tilt-left hover:rotate-0 transition-transform cursor-pointer">
-              <img src="assets/brand/love-letter.svg" alt="Air Mail to Loverboy Coffee Nob Hill" class="w-full max-w-sm rounded-lg shadow-2xl">
-            </div>
-
-            <!-- Loverboy Mixtape Vinyl Player Widget -->
-            <div class="p-4 rounded-2xl bg-black border-2 border-black hard-shadow-sm flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <span class="text-3xl animate-spin-slow">💿</span>
-                <div>
-                  <div class="font-rounded font-bold text-sm text-cream">LOVERBOY WINDOW JAMS</div>
-                  <div class="text-[10px] font-mono text-hotPink font-bold">70s Yacht Rock &amp; Disco Soul</div>
-                </div>
-              </div>
-              <button id="mixtapePlayBtn" type="button" class="btn-pop-pink px-4 py-1.5 rounded-full font-mono text-[10px] font-bold cursor-pointer">
-                PLAY ✦
-              </button>
-            </div>
-
-          </div>
-
-          <!-- Column 3: Brand Badge & Social Community -->
-          <div class="lg:col-span-3 space-y-6 flex flex-col justify-between">
-            
-            <div>
-              <div class="w-24 h-24 mx-auto lg:mx-0 rounded-2xl overflow-hidden border-4 border-black hard-shadow-sm mb-4 bg-black">
-                <img src="assets/brand/graphic-heart.jpg" alt="Loverboy Heart Mark" class="w-full h-full object-cover">
-              </div>
-
-              <h4 class="font-rounded font-bold text-2xl text-cream">
-                SPREAD THE LOVE.
-              </h4>
-              <p class="text-xs text-cream/80 font-rounded font-normal mt-1 leading-relaxed">
-                Follow our morning drops, secret drink specials, and community weekend events.
+            <div class="p-6 rounded-2xl bg-bgCard border-3 border-black hard-card space-y-3">
+              <div class="font-display text-2xl text-cream">Nob Hill, Albuquerque</div>
+              <p class="text-sm text-cream/80 font-rounded leading-relaxed">
+                <strong>Walk-Up Order Window</strong><br>
+                Central Ave &amp; Richmond Dr SE<br>
+                Albuquerque, NM 87106
+              </p>
+              <p class="text-xs font-mono text-cream/60 pt-1">
+                Free street parking on Richmond Dr. Bike racks &amp; cedar benches right outside the glass.
               </p>
             </div>
 
-            <div class="space-y-3 font-mono text-xs">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-black border-2 border-black text-cream hover:text-hotPink hard-shadow-sm transition-all">
+            <!-- Loverboy Window Jams Audio Synth Widget -->
+            <div class="p-4 rounded-2xl bg-[#1a0b10] border-2 border-black hard-card flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="text-3xl animate-spin-slow">💿</span>
+                <div>
+                  <div class="font-rounded font-bold text-sm text-cream">Loverboy Window Jams</div>
+                  <div class="text-[10px] font-mono text-hotPink font-bold">70s Soul &amp; Lo-Fi Synth</div>
+                </div>
+              </div>
+              <button id="mixtapePlayBtn" type="button" class="btn-pop-pink px-4 py-1.5 rounded-full font-mono text-[11px] font-bold cursor-pointer">
+                PLAY ✦
+              </button>
+            </div>
+          </div>
+
+          <!-- Column 3: Official Transparent Logo & Socials -->
+          <div class="lg:col-span-3 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <img src="assets/brand/art-logo.png" alt="LOVERBOY Neighborhood Coffee Shop" loading="lazy" class="w-48 h-auto drop-shadow-[0_8px_16px_rgba(0,0,0,0.85)]">
+              <p class="text-xs text-cream/75 font-rounded leading-relaxed">
+                Follow for secret menu pours, weekend merch restocks, and new limited-run sticker drops.
+              </p>
+            </div>
+
+            <div class="space-y-2.5 font-mono text-xs">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-bgCard border-2 border-black text-cream hover:border-hotPink hover:text-hotPink transition-all">
                 <span>INSTAGRAM</span>
                 <span class="font-bold">@loverboycoffee ↗</span>
               </a>
-              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-black border-2 border-black text-cream hover:text-hotPink hard-shadow-sm transition-all">
+              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-bgCard border-2 border-black text-cream hover:border-hotPink hover:text-hotPink transition-all">
                 <span>TIKTOK</span>
                 <span class="font-bold">@loverboycoffee ↗</span>
               </a>
             </div>
-
-            <div class="font-mono text-[11px] text-cream/70 font-bold">
-              #LoverboyCoffee • #NobHillABQ
-            </div>
-
           </div>
 
         </div>
 
-        <!-- Colophon Bottom Bar -->
-        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-cream/70 font-bold">
-          <div class="flex items-center gap-2">
-            <img src="assets/brand/stamp-wax-seal.svg" alt="Wax Seal" class="w-6 h-6">
-            <span>LOVERBOY NEIGHBORHOOD COFFEE © 2026 // ALL RIGHTS RESERVED</span>
-          </div>
-          <div class="text-hotPink font-bold">
-            GRAB, SIP &amp; FALL IN LOVE.
-          </div>
-          <div>
-            CRAFTED FOR NOB HILL, NM
-          </div>
+        <!-- Bottom Colophon -->
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-cream/65 font-bold">
+          <span>LOVERBOY NEIGHBORHOOD COFFEE SHOP © 2026</span>
+          <span class="text-hotPink">GRAB, SIP &amp; FALL IN LOVE.</span>
+          <span>NOB HILL • ALBUQUERQUE, NM</span>
         </div>
 
       </div>
     </footer>
+
   </main>
 
-  <!-- ==================== MENU ITEM DETAIL MODAL DIALOG ==================== -->
-  <dialog id="menuDetailModal" class="menu-modal" aria-labelledby="modalItemName">
-    <div class="menu-modal-backdrop" id="menuModalBackdrop"></div>
-    <div class="menu-modal-card p-6 sm:p-8 rounded-[2rem] bg-[#1a080c] border-4 border-black hard-shadow-pop-pink max-w-md w-full relative">
-      
-      <button id="closeMenuModalBtn" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-black border-2 border-black text-cream hover:text-hotPink flex items-center justify-center font-mono text-xs font-bold cursor-pointer">
-        ✕
+  <!-- ==================== DIALOG 1: MENU ITEM DETAIL ==================== -->
+  <dialog id="menuDetailModal" class="lb-dialog" aria-labelledby="modalItemName">
+    <div class="p-6 sm:p-8 rounded-[2rem] bg-[#1a0a0e] border-4 border-black hard-card-pink max-w-md w-full relative">
+      <button id="closeMenuModalBtn" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black border-2 border-cream/25 text-cream hover:text-hotPink flex items-center justify-center font-mono text-sm font-bold cursor-pointer" aria-label="Close modal">✕</button>
+
+      <div class="flex items-center gap-4 mb-5">
+        <img id="modalItemArt" src="assets/brand/art-lips.png" alt="" class="w-16 h-16 object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.8)]">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-hotPink text-white font-mono text-[10px] font-bold uppercase tracking-wider border border-black mb-1">
+            WINDOW MENU
+          </span>
+          <h3 id="modalItemName" class="font-display text-2xl sm:text-3xl text-cream leading-tight">Item Name</h3>
+        </div>
+      </div>
+
+      <div id="modalItemPrice" class="text-gold font-mono text-2xl font-bold mb-3">$0.00</div>
+      <p id="modalItemDesc" class="text-cream/90 text-sm font-rounded leading-relaxed mb-5">Item description...</p>
+
+      <div class="p-3.5 rounded-xl bg-black/80 border-2 border-black text-xs font-mono text-cream/80 mb-6">
+        <span class="text-hotPink font-bold block mb-1">PREPARATION &amp; NOTES:</span>
+        <span id="modalItemNotes">Hand-crafted to order.</span>
+      </div>
+
+      <button id="modalOrderWindowBtn" type="button" class="btn-pop-cherry w-full py-3.5 rounded-full text-sm tracking-wider cursor-pointer">
+        GET DIRECTIONS TO THE WINDOW ☕
       </button>
-
-      <div class="mb-4 flex items-center justify-between">
-        <span id="modalItemBadge" class="px-3 py-1 rounded-full bg-hotPink text-white font-mono text-[10px] font-bold uppercase tracking-wider border-2 border-black">
-          SPECIALTY
-        </span>
-        <img src="assets/brand/kiss-mark.svg" alt="Kiss" class="w-7 h-5 opacity-90 die-cut-sticker">
-      </div>
-
-      <h3 id="modalItemName" class="font-rounded font-bold text-3xl text-cream mb-2">
-        Item Name
-      </h3>
-
-      <div class="text-gold font-mono text-2xl font-bold mb-4" id="modalItemPrice">
-        $0.00
-      </div>
-
-      <p id="modalItemDesc" class="text-cream/90 text-sm font-rounded font-normal leading-relaxed mb-6">
-        Item description...
-      </p>
-
-      <div class="p-3.5 rounded-xl bg-black border-2 border-black text-xs font-mono text-cream/80 mb-6 hard-shadow-sm">
-        <span class="text-hotPink font-bold block mb-1">WINDOW PREPARATION:</span>
-        <span id="modalItemNotes">Freshly pulled to order.</span>
-      </div>
-
-      <button id="modalOrderWindowBtn" class="btn-pop-cherry w-full py-3.5 rounded-full text-sm tracking-wider cursor-pointer">
-        ORDER AT THE WINDOW ☕
-      </button>
-
     </div>
   </dialog>
 
-  <!-- Core Script Engine -->
+  <!-- ==================== DIALOG 2: ARTWORK & MERCH INSPECTOR ==================== -->
+  <dialog id="artInspectorModal" class="lb-dialog" aria-labelledby="inspectorTitle">
+    <div class="p-6 sm:p-8 rounded-[2rem] bg-[#14090c] border-4 border-black hard-card-pink max-w-2xl w-full relative overflow-y-auto max-h-[92vh]">
+      <button id="closeInspectorBtn" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black border-2 border-cream/25 text-cream hover:text-hotPink flex items-center justify-center font-mono text-sm font-bold cursor-pointer z-20" aria-label="Close inspector">✕</button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <!-- High-Res Transparent Art Preview -->
+        <div class="rounded-2xl bg-[radial-gradient(circle_at_50%_45%,#350d17_0%,#0c0708_80%)] border-2 border-cream/15 p-6 flex items-center justify-center min-h-[280px] relative overflow-hidden">
+          <div class="absolute inset-0 halftone-bg opacity-40 pointer-events-none"></div>
+          <img id="inspectorImg" src="assets/brand/art-lips.png" alt="Artwork preview" class="relative z-10 w-full max-h-[280px] object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.85)]">
+        </div>
+
+        <!-- Details & Quick Add Options -->
+        <div class="space-y-4">
+          <div>
+            <span id="inspectorBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-hotPink text-white font-mono text-[10px] font-bold uppercase tracking-widest border border-black mb-2">
+              ORIGINAL SERIES 01
+            </span>
+            <h3 id="inspectorTitle" class="font-display text-3xl text-cream leading-tight">Bite The Rose</h3>
+            <p id="inspectorDesc" class="text-sm text-cream/80 font-rounded mt-2 leading-relaxed"></p>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <div class="text-[11px] font-mono text-cream/60 font-bold uppercase tracking-wider">ADD TO WINDOW PICK-UP BAG:</div>
+            <button id="inspectorAddSticker" type="button" class="w-full p-3 rounded-xl bg-black/80 hover:bg-burgundy border-2 border-cream/20 hover:border-hotPink flex items-center justify-between text-left transition-all cursor-pointer">
+              <div>
+                <div class="font-rounded font-bold text-sm text-cream">🏷️ 3.5" Die-Cut Vinyl Sticker</div>
+                <div class="font-mono text-[10px] text-cream/60">Weatherproof matte UV laminate</div>
+              </div>
+              <span class="font-mono font-bold text-gold text-sm">$4</span>
+            </button>
+            <button id="inspectorAddTee" type="button" class="w-full p-3 rounded-xl bg-black/80 hover:bg-burgundy border-2 border-cream/20 hover:border-hotPink flex items-center justify-between text-left transition-all cursor-pointer">
+              <div>
+                <div class="font-rounded font-bold text-sm text-cream">👕 Heavyweight Black Tee</div>
+                <div class="font-mono text-[10px] text-cream/60">280gsm vintage wash • S–XXL</div>
+              </div>
+              <span class="font-mono font-bold text-gold text-sm">$34</span>
+            </button>
+            <button id="inspectorAddTote" type="button" class="w-full p-3 rounded-xl bg-black/80 hover:bg-burgundy border-2 border-cream/20 hover:border-hotPink flex items-center justify-between text-left transition-all cursor-pointer">
+              <div>
+                <div class="font-rounded font-bold text-sm text-cream">👜 Route 66 Canvas Tote</div>
+                <div class="font-mono text-[10px] text-cream/60">12oz heavy cotton screenprint</div>
+              </div>
+              <span class="font-mono font-bold text-gold text-sm">$24</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== DIALOG 3: WINDOW PICK-UP MERCH BAG ==================== -->
+  <dialog id="bagModal" class="lb-dialog" aria-labelledby="bagModalTitle">
+    <div class="p-6 sm:p-8 rounded-[2rem] bg-[#160a0d] border-4 border-black hard-card-pink max-w-lg w-full relative max-h-[90vh] flex flex-col">
+      <button id="closeBagBtn" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black border-2 border-cream/25 text-cream hover:text-hotPink flex items-center justify-center font-mono text-sm font-bold cursor-pointer" aria-label="Close bag">✕</button>
+
+      <div class="mb-4">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold text-black font-mono text-[10px] font-bold uppercase tracking-widest border border-black mb-1">
+          NOB HILL WINDOW PICK-UP
+        </span>
+        <h3 id="bagModalTitle" class="font-display text-3xl text-cream">Your Merch Bag</h3>
+        <p class="text-xs text-cream/70 font-rounded mt-1">Show this list at our Nob Hill walk-up window to grab your stickers &amp; merch with your coffee.</p>
+      </div>
+
+      <!-- Bag Items Container -->
+      <div id="bagItemsList" class="flex-grow overflow-y-auto space-y-3 py-2 pr-1 min-h-[120px]">
+        <!-- Populated dynamically by main.js -->
+      </div>
+
+      <!-- Summary & Actions -->
+      <div class="pt-4 mt-4 border-t-2 border-cream/15 space-y-3">
+        <div id="bagDiscountRow" class="hidden flex justify-between text-xs font-mono text-emerald-400 font-bold">
+          <span>6-STICKER PACK BUNDLE DISCOUNT</span>
+          <span>-$6.00</span>
+        </div>
+        <div class="flex justify-between items-baseline">
+          <span class="font-mono text-xs text-cream/70 font-bold">ESTIMATED AT WINDOW:</span>
+          <span id="bagTotalDisplay" class="font-mono text-2xl text-gold font-bold">$0.00</span>
+        </div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button id="copyOrderBtn" type="button" class="btn-pop-pink flex-grow py-3 rounded-full text-xs sm:text-sm cursor-pointer">
+            COPY PICK-UP LIST 📋
+          </button>
+          <button id="clearBagBtn" type="button" class="btn-pop-outline px-4 py-3 rounded-full text-xs cursor-pointer">
+            CLEAR
+          </button>
+        </div>
+        <div id="bagFeedback" class="hidden text-center text-xs font-mono text-emerald-400 font-bold"></div>
+      </div>
+    </div>
+  </dialog>
+
   <script src="main.js"></script>
 </body>
 </html>
